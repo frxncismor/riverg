@@ -1,6 +1,96 @@
 ---
-// TODO bloque C: implementar DateForm
+import { fecha, footer } from '../content/site';
+const c = fecha.campos;
+const [p1, p2, p3] = fecha.titulo;
 ---
-<section id="fecha">
-  <!-- TODO bloque C -->
+<section id="fecha" class="df">
+  <div class="wrap df-in">
+    <h2 class="d bigq"><span class="sl">{p1}</span> <span class="sr">{p2}</span> <span class="rise ult">{p3}</span></h2>
+    <form class="fform" id="form-fecha" novalidate>
+      <div class="campo">
+      <label>{c.fecha}
+        <input type="date" name="fecha" id="f-fecha" required aria-describedby="e-fecha" />
+      </label>
+      <span class="err" id="e-fecha" hidden></span>
+      </div>
+      <div class="campo">
+      <label>{c.evento}
+        <select name="evento" id="f-evento" required aria-describedby="e-evento">
+          {fecha.opcionesEvento.map((o, k) => <option value={o} selected={k === 0}>{o}</option>)}
+        </select>
+      </label>
+      <span class="err" id="e-evento" hidden></span>
+      </div>
+      <div class="campo">
+      <label>{c.invitados}
+        <input type="number" name="invitados" id="f-invitados" placeholder={c.invitadosPlaceholder} min="1" inputmode="numeric" aria-describedby="e-invitados" />
+      </label>
+      <span class="err" id="e-invitados" hidden></span>
+      </div>
+      <div class="campo">
+      <label>{c.salon}
+        <input type="text" name="salon" id="f-salon" placeholder={c.salonPlaceholder} />
+      </label>
+      </div>
+      <button type="submit" class="cta">{fecha.enviar}</button>
+    </form>
+  </div>
+  <div class="wrap pie">
+    <span>{footer.texto}</span>
+    <span class="redes">
+      {footer.redes.map((r) => (
+        <a href={r.href} {...(r.label === 'WhatsApp' ? { target: '_blank', rel: 'noopener' } : {})}>{r.label}</a>
+      ))}
+    </span>
+  </div>
 </section>
+
+<style>
+  .df { background: var(--negro); color: var(--hueso); }
+  .df-in { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end; }
+  .bigq { flex: 1 1 420px; margin: 0; font-size: clamp(64px, 9vw, 128px); }
+  .bigq span { display: inline-block; }
+  .ult { color: var(--ambar); }
+  .fform { flex: 1 1 440px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; min-width: 0; }
+  .err { font-size: 13px; font-weight: 700; color: var(--ambar); }
+  input[aria-invalid='true'], select[aria-invalid='true'] { box-shadow: 0 0 0 3px var(--ambar); }
+  button { grid-column: 1 / -1; background: var(--naranja); color: var(--negro); border: 0; border-radius: var(--radio-pildora); padding: 18px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer; min-height: 56px; }
+  .pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 36px; border-top: 1px solid #2A2826; font-size: 14px; color: var(--footer); }
+  .redes { display: flex; gap: 22px; }
+  @media (max-width: 760px) {
+    .fform { grid-template-columns: minmax(0, 1fr); }
+    .bigq { font-size: 15vw; }
+    .pie { padding-bottom: 76px; }
+  }
+</style>
+
+<script>
+  import { validar, urlWhatsApp } from '../lib/fecha';
+  const form = document.getElementById('form-fecha') as HTMLFormElement | null;
+  if (form) {
+    const campos = ['fecha', 'evento', 'invitados'] as const;
+    const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      const datos = {
+        fecha: el('f-fecha').value, evento: el('f-evento').value,
+        invitados: el('f-invitados').value, salon: el('f-salon').value,
+      };
+      const errores = validar(datos);
+      let primero: HTMLElement | null = null;
+      for (const k of campos) {
+        const input = el(`f-${k}`);
+        const msg = document.getElementById(`e-${k}`)!;
+        const e = errores[k];
+        msg.textContent = e ?? '';
+        msg.hidden = !e;
+        if (e) { input.setAttribute('aria-invalid', 'true'); primero ??= input; }
+        else input.removeAttribute('aria-invalid');
+      }
+      if (primero) { primero.focus(); return; }
+      window.open(urlWhatsApp(datos), '_blank', 'noopener');
+    });
+  }
+</script>

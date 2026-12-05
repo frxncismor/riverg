@@ -1,6 +1,39 @@
 ---
-// TODO bloque C: implementar Packages
+import { paquetes } from '../content/site';
+const temas: Record<string, string> = { negro: 'var(--negro)', naranja: 'var(--naranja)', ambar: 'var(--ambar)' };
 ---
-<section id="paquetes">
-  <!-- TODO bloque C -->
+<section id="paquetes" class="pk">
+  <div class="wrap pk-in">
+    <h2 class="h h2 rise">{paquetes.titulo}<br /><em>{paquetes.tituloEm}</em></h2>
+    <div class="grid">
+      {paquetes.lista.map((p) => (
+        <div class="fan col" style={`--f:${p.giro}`}>
+          <article class={`card t-${p.tema}`} style={`background:${temas[p.tema]}`}>
+            {p.sticker && <span class="ey sticker">{p.sticker}</span>}
+            <h3 class="d">{p.nombre}</h3>
+            <p class="tx">{p.texto}</p>
+            <p class="h precio">{p.precio}</p>
+          </article>
+        </div>
+      ))}
+    </div>
+  </div>
 </section>
+
+<style>
+  .pk { background: var(--hueso); }
+  .pk-in { padding-top: 120px; padding-bottom: 120px; }
+  .h2 { margin: 0 0 56px; font-size: 72px; }
+  em { color: var(--naranja); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .col { display: flex; }
+  .card { flex: 1; border-radius: var(--radio-card); padding: 36px; display: flex; flex-direction: column; gap: 16px; position: relative; color: var(--negro); transition: transform .35s ease; }
+  .card:hover { transform: translateY(-10px) rotate(-1deg); }
+  .t-negro { color: var(--hueso); }
+  .t-negro .tx { color: var(--gris-oscuro); }
+  h3 { margin: 0; font-size: 44px; }
+  .tx { margin: 0; }
+  .precio { margin: auto 0 0; font-size: 36px; }
+  .sticker { position: absolute; top: -14px; right: 24px; background: var(--ambar); padding: 8px 12px; border-radius: var(--radio-pildora); transform: rotate(4deg); }
+  @media (max-width: 760px) { .h2 { font-size: 44px; } }
+</style>

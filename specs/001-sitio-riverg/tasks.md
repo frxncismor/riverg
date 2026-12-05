@@ -27,11 +27,11 @@ Formato: `T-xxx [dueño] descripción (archivos)`. Cada bloque toca solo sus arc
 
 ## Bloque C — secciones (dueño: implementador de secciones)
 
-- [ ] T-030 `src/lib/fecha.ts`: validación (fecha requerida/no pasada en hora local, evento, invitados > 0), fecha larga `es-MX`, armado de URL de WhatsApp. Tests vitest primero (TDD).
-- [ ] T-031 `Events.astro` (`#celebras`): selector con clic y hover, crossfade, `aria-pressed`; sin JS se ve Bodas.
-- [ ] T-032 `Setlist.astro` (`#setlist`): horarios, renglón destacado con ecualizador, barra `grow`.
-- [ ] T-033 `Packages.astro` (`#paquetes`): 3 tarjetas, sticker, `fan`, hover.
-- [ ] T-034 `Reviews.astro`: 3 gafetes con `drop` y `sway`.
-- [ ] T-035 `Faq.astro` (`#preguntas`): acordeón `aria-expanded`, `visibility:hidden` en cerradas, primera abierta sin JS.
-- [ ] T-036 `DateForm.astro` (`#fecha`) + footer: formulario con errores `aria-describedby`/`aria-invalid`, foco al primer error, `wa.me` en pestaña nueva, `padding-bottom` 76px en ≤760px.
+- [x] T-030 `src/lib/fecha.ts`: validación (fecha requerida/no pasada en hora local, evento, invitados > 0), fecha larga `es-MX`, armado de URL de WhatsApp. Tests vitest primero (TDD).
+- [x] T-031 `Events.astro` (`#celebras`): selector con clic y hover, crossfade, `aria-pressed`; sin JS se ve Bodas.
+- [x] T-032 `Setlist.astro` (`#setlist`): horarios, renglón destacado con ecualizador, barra `grow`.
+- [x] T-033 `Packages.astro` (`#paquetes`): 3 tarjetas, sticker, `fan`, hover.
+- [x] T-034 `Reviews.astro`: 3 gafetes con `drop` y `sway`.
+- [x] T-035 `Faq.astro` (`#preguntas`): acordeón `aria-expanded`, `visibility:hidden` en cerradas, primera abierta sin JS.
+- [x] T-036 `DateForm.astro` (`#fecha`) + footer: formulario con errores `aria-describedby`/`aria-invalid`, foco al primer error, `wa.me` en pestaña nueva, `padding-bottom` 76px en ≤760px.
 - [ ] T-037 `npm test` verde y revisión visual a 1440px y 390px.
