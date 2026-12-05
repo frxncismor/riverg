@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import GenreTicker from '../components/GenreTicker.astro';
+import LogoBuild from '../components/LogoBuild.astro';
+import Events from '../components/Events.astro';
+import Setlist from '../components/Setlist.astro';
+import Packages from '../components/Packages.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import DateForm from '../components/DateForm.astro';
+import MobileCta from '../components/MobileCta.astro';
+---
+<Base>
+  <!-- Bloque B: el Hero puede aportar la precarga de su primera foto con <slot name="head" slot="head" /> vía Base -->
+  <Hero />
+  <GenreTicker />
+  <LogoBuild />
+  <Events />
+  <Setlist />
+  <Packages />
+  <Reviews />
+  <Faq />
+  <DateForm />
+  <MobileCta />
+</Base>
