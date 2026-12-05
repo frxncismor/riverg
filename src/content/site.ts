@@ -11,7 +11,7 @@ export const P = {
   whatsapp: '52[NUMERO]',            // solo dígitos, con lada 52
   instagram: '#',
   tiktok: '#',
-  dominio: 'https://[DOMINIO]',      // canonical, OG y JSON-LD (workers.dev mientras tanto)
+  dominio: 'https://riverg.c19de1c.workers.dev',  // canonical, OG y JSON-LD
   precio: {
     casa: '$[PRECIO]', pista: '$[PRECIO]', horaExtra: '$[PRECIO]',
     desde: { bodas: '$[PRECIO]', xv: '$[PRECIO]', cumple: '$[PRECIO]', posadas: '$[PRECIO]', empresa: '$[PRECIO]' },

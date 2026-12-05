@@ -18,11 +18,11 @@ Formato: `T-xxx [dueño] descripción (archivos)`. Cada bloque toca solo sus arc
 
 ## Bloque B — cabecera (dueño: implementador de cabecera)
 
-- [ ] T-020 `Hero.astro` (`#inicio`): h1, foto flotante, temas rotativos (3.8 s), chips `aria-pressed`, pausa (`.paused` en `<html>`), reduced-motion, precarga de la primera foto.
-- [ ] T-021 `Nav.astro` + menú móvil (`#menu-movil`, `aria-expanded`, cierra al tocar un enlace).
-- [ ] T-022 `GenreTicker.astro` (cinta con `.vh` y `aria-hidden`).
-- [ ] T-023 `LogoBuild.astro` (letras `.L`/`.beat`, vinilo, lema; `aria-hidden`).
-- [ ] T-024 `MobileCta.astro` (WhatsApp directo con mensaje genérico).
+- [x] T-020 `Hero.astro` (`#inicio`): h1, foto flotante, temas rotativos (3.8 s), chips `aria-pressed`, pausa (`.paused` en `<html>`), reduced-motion, precarga de la primera foto.
+- [x] T-021 `Nav.astro` + menú móvil (`#menu-movil`, `aria-expanded`, cierra al tocar un enlace).
+- [x] T-022 `GenreTicker.astro` (cinta con `.vh` y `aria-hidden`).
+- [x] T-023 `LogoBuild.astro` (letras `.L`/`.beat`, vinilo, lema; `aria-hidden`).
+- [x] T-024 `MobileCta.astro` (WhatsApp directo con mensaje genérico).
 - [ ] T-025 Verificar a 1440px y 390px contra el prototipo.
 
 ## Bloque C — secciones (dueño: implementador de secciones)
