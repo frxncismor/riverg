@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "riverg",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Sitio de una sola página: un 404 real (dist/404.html si existe) en vez de servir index.html como una SPA.
+    "not_found_handling": "404-page"
+  }
+}
