@@ -55,7 +55,7 @@ import { nav } from '../content/site';
       btn.setAttribute('aria-expanded', String(abierto));
       btn.textContent = abierto ? btn.dataset.cerrar! : btn.dataset.menu!;
     };
-    btn.addEventListener('click', () => set(panel.hidden));
+    btn.addEventListener('click', () => set(!!panel.hidden));
     panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !panel.hidden) { set(false); btn.focus(); }
