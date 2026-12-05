@@ -10,9 +10,12 @@ import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
 import DateForm from '../components/DateForm.astro';
 import MobileCta from '../components/MobileCta.astro';
+import { heroFotoPrincipal } from '../lib/heroFoto';
+
+const foto = await heroFotoPrincipal();
 ---
 <Base>
-  <!-- Bloque B: el Hero puede aportar la precarga de su primera foto con <slot name="head" slot="head" /> vía Base -->
+  <link slot="head" rel="preload" as="image" href={foto.src} fetchpriority="high" />
   <Hero />
   <GenreTicker />
   <LogoBuild />

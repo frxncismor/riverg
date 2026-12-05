@@ -1,6 +1,12 @@
 ---
-// TODO bloque B: implementar MobileCta
+import { P, mobileCta } from '../content/site';
+const href = `https://wa.me/${P.whatsapp}?text=${encodeURIComponent(mobileCta.mensajeGenerico)}`;
 ---
-<div>
-  <!-- TODO bloque B -->
-</div>
+<a href={href} class="m-cta" target="_blank" rel="noopener">{mobileCta.texto}</a>
+
+<style>
+  .m-cta { display: none; }
+  @media (max-width: 760px) {
+    .m-cta { display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 20; justify-content: center; align-items: center; gap: 8px; background: #E4572E; color: #141210; font-weight: 800; border-radius: 999px; min-height: 52px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  }
+</style>

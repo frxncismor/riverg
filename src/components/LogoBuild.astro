@@ -1,6 +1,33 @@
 ---
-// TODO bloque B: implementar LogoBuild
+import { logo } from '../content/site';
+const letras = [
+  { c: 'R', color: '#E4572E', x: -420, y: 180, r: -50, d: '0.00s' },
+  { c: 'I', color: null, x: -160, y: -220, r: 30, d: '0.12s' },
+  { c: 'V', color: '#2F49D1', x: 40, y: 260, r: -25, d: '0.24s' },
+  { c: 'E', color: '#E4572E', x: 180, y: -200, r: 45, d: '0.36s' },
+  { c: 'R', color: null, x: 360, y: 200, r: -35, d: '0.48s' },
+];
 ---
-<section>
-  <!-- TODO bloque B -->
+<section class="build">
+  <p class="d word" aria-hidden="true">{letras.map((l) => (
+    <span class="L" style={`${l.color ? `color:${l.color};` : ''}--x:${l.x}px;--y:${l.y}px;--r:${l.r}deg`}><span class="beat loop" style={`animation-delay:${l.d}`}>{l.c}</span></span>
+  ))}<span class="sp"></span><span class="L" style="color:#2F49D1;--x:520px;--y:-160px;--r:60deg"><span class="beat loop" style="animation-delay:0.60s">G</span></span><span class="L vinilo" style="--x:700px;--y:120px;--r:180deg"><span class="disco loop"><span class="centro"></span><span class="marca"></span></span></span></p>
+  <p class="h lema">{logo.lema}</p>
 </section>
+
+<style>
+  .build { background: #F2B134; padding: 120px 32px 110px; text-align: center; }
+  .word { margin: 0; font-size: clamp(64px, 15vw, 230px); white-space: nowrap; }
+  .L { display: inline-block; }
+  .sp { display: inline-block; width: 0.35em; }
+  .vinilo { width: 0.24em; height: 0.24em; vertical-align: baseline; margin-left: 0.04em; }
+  .disco { display: block; width: 100%; height: 100%; border-radius: 50%; background: #141210; position: relative; animation: spin 1.6s linear infinite; }
+  .centro { position: absolute; inset: 30%; border-radius: 50%; background: #E4572E; }
+  .marca { position: absolute; top: 12%; left: 46%; width: 8%; height: 18%; background: #F2EEE8; border-radius: 2px; }
+  .lema { margin: 40px auto 0; max-width: 620px; font-size: 28px; }
+  @media (max-width: 760px) {
+    .build { padding: 80px 12px 72px; }
+    .word { font-size: 12vw; }
+    .lema { font-size: 22px; }
+  }
+</style>

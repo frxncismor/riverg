@@ -1,8 +1,7 @@
 import { defineConfig } from 'astro/config';
 
-// `site` es un marcador válido (Astro rechaza 'https://[DOMINIO]'): reemplázalo por la URL real *.workers.dev
-// (debe coincidir con P.dominio en src/content/site.ts).
+// `site` debe coincidir con P.dominio en src/content/site.ts.
 export default defineConfig({
-  site: 'https://dominio-pendiente.example',
+  site: 'https://riverg.c19de1c.workers.dev',
   output: 'static',
 });
