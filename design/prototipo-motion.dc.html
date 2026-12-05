@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>River G. — Motion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#141210}
+a{color:inherit;text-decoration:none}
+.d{font-family:'Archivo',sans-serif;font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-0.03em;line-height:0.85}
+.h{font-family:'Archivo',sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-0.02em;line-height:0.98}
+.ey{font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.fade{transition:opacity .7s ease}.theme{transition:background-color .7s ease,color .7s ease}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(-2deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) * -0.6))}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes build{from{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+@keyframes sl{from{transform:translateX(-90px);opacity:0}}@keyframes sr{from{transform:translateX(140px) rotate(4deg);opacity:0}}@keyframes drop{from{transform:translateY(-56px)}}@keyframes fan{from{transform:translateY(90px) rotate(var(--f));opacity:0}}@keyframes zm{from{transform:scale(1.25)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}@keyframes kb{to{transform:scale(1.1)}}
+@supports (animation-timeline: view()){.build{view-timeline-name:--b}.L{animation:build linear both;animation-timeline:--b;animation-range:entry 5% cover 45%}.rise,.sl,.sr,.drop,.fan,.zm,.grow{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:view()}.rise{animation-name:rise;animation-range:entry 0% entry 60%}.sl{animation-name:sl;animation-range:entry 0% entry 80%}.sr{animation-name:sr;animation-range:entry 0% cover 40%}.drop{animation-name:drop;animation-range:entry 15% cover 40%}.fan{animation-name:fan;animation-range:entry 0% cover 35%}.zm{animation-name:zm;animation-range:cover 0% cover 100%}.grow{animation-name:grow;animation-range:cover 15% cover 75%}}
+@keyframes beat{0%,100%{transform:translateY(0) scale(1)}12%{transform:translateY(-0.08em) scale(1.04,0.96)}24%{transform:translateY(0) scale(0.97,1.03)}}
+.beat{display:inline-block;transform-origin:50% 100%;animation:beat 1s cubic-bezier(.3,.7,.4,1) infinite;transition:color .2s}.L{cursor:default}.L:hover .beat{color:#F2EEE8;animation-duration:.5s}
+.kb{animation:kb 9s ease-in-out infinite alternate}.faq:hover{padding-left:8px!important}.faq{transition:padding .25s ease}.cta{transition:transform .25s ease}.cta:hover{transform:scale(1.05) rotate(-1deg)}.bar{display:inline-block;width:4px;height:18px;background:#141210;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.card{transition:transform .35s ease}.card:hover{transform:translateY(-10px) rotate(-1deg)}
+.opt{background:none;border:0;padding:6px 0;font:inherit;cursor:pointer;text-align:left;transition:color .3s ease,transform .3s ease}.opt:hover{transform:translateX(8px)}
+input,select{font:inherit;color:#141210;background:#F2EEE8;border:0;padding:14px 16px;width:100%;box-sizing:border-box;min-height:48px;border-radius:12px}
+::placeholder{color:#57534D;opacity:1}input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;height:48px;text-align:left;line-height:20px}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}input[type=date]::-webkit-datetime-edit{padding:0}.fform label{min-width:0}:focus-visible{outline:3px solid #F2EEE8;outline-offset:2px;box-shadow:0 0 0 6px #141210}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.paused .loop{animation-play-state:paused!important}
+.nav-m,.m-cta{display:none}
+@media(max-width:760px){.nav-d{display:none!important}.nav-m{display:flex!important}.wrap{padding:0 20px}.h2{font-size:44px!important}.hero{padding:14px 14px 28px!important;min-height:0!important}.hero-h1{font-size:12.5vw!important;margin-top:36px!important}
+.hero-pic{position:relative!important;left:auto!important;top:auto!important;margin:28px auto 0!important;width:230px!important;height:290px!important}.hero-foot{margin-top:32px!important;flex-direction:column;align-items:flex-start!important}.hero-foot>div{text-align:left!important}
+.tickr{font-size:20px!important}.build{padding:80px 12px 72px!important}.build .d{font-size:12vw!important}.build .h{font-size:22px!important}.opt{font-size:26px!important}.evpic{height:240px!important}
+.setl{font-size:17px!important}.fq{font-size:18px!important}.fform{grid-template-columns:minmax(0,1fr)!important}.bigq{font-size:15vw!important}
+.m-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;justify-content:center;align-items:center;gap:8px;background:#E4572E;color:#141210;font-weight:800;border-radius:999px;min-height:52px;box-shadow:0 10px 30px rgba(0,0,0,.35)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="font-family:'Archivo',sans-serif;color:#141210;font-size:16px;line-height:1.55;overflow:hidden">
+
+<section class="theme hero" style="position:relative;min-height:860px;background:{{bg}};color:{{ink}};padding:20px 32px 32px;box-sizing:border-box;display:flex;flex-direction:column">
+<nav aria-label="Principal" style="position:relative;z-index:5;align-self:center;display:flex;align-items:center;gap:24px;background:rgba(242,238,232,.92);color:#141210;border-radius:999px;padding:8px 8px 8px 22px;font-size:14px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.18)">
+<a href="#" class="d nav-d" style="font-size:18px;letter-spacing:0">River G<span style="color:#E4572E">.</span></a>
+<span class="nav-m" style="align-items:center;gap:8px;font-size:13px;font-weight:700;padding-right:4px"><span aria-hidden="true" class="loop" style="width:8px;height:8px;border-radius:50%;background:#E4572E;animation:pulse 1.4s ease infinite"></span>Agenda 2027 abierta</span>
+<span class="nav-d" style="display:flex;gap:10px"><a style="padding:12px 6px" href="#celebras">Eventos</a><a style="padding:12px 6px" href="#setlist">Cómo trabajo</a><a style="padding:12px 6px" href="#paquetes">Paquetes</a><a style="padding:12px 6px" href="#preguntas">Preguntas</a></span>
+<span class="nav-d" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#57534D"><span aria-hidden="true" class="loop" style="width:8px;height:8px;border-radius:50%;background:#E4572E;animation:pulse 1.4s ease infinite"></span>Agenda 2027: quedan [N] sábados</span>
+<a href="#fecha" class="nav-d" style="background:#141210;color:#F2EEE8;border-radius:999px;padding:12px 20px;font-weight:700">Revisa tu fecha</a>
+<button type="button" class="nav-m" onClick="{{toggleMenu}}" aria-expanded="{{menuStr}}" aria-controls="menu-movil" style="align-items:center;gap:8px;background:#141210;color:#F2EEE8;border:0;border-radius:999px;padding:0 18px;min-height:44px;font:inherit;font-weight:700;cursor:pointer">{{menuLabel}}</button>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div id="menu-movil" style="position:relative;z-index:6;margin:10px auto 0;width:100%;max-width:420px;background:#F2EEE8;color:#141210;border-radius:24px;padding:10px;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.25)">
+<a href="#celebras" onClick="{{closeMenu}}" class="h" style="display:block;padding:14px 16px;font-size:26px">Eventos</a><a href="#setlist" onClick="{{closeMenu}}" class="h" style="display:block;padding:14px 16px;font-size:26px">Cómo trabajo</a><a href="#paquetes" onClick="{{closeMenu}}" class="h" style="display:block;padding:14px 16px;font-size:26px">Paquetes</a><a href="#preguntas" onClick="{{closeMenu}}" class="h" style="display:block;padding:14px 16px;font-size:26px">Preguntas</a>
+<p style="margin:6px 16px 10px;font-size:13px;color:#57534D">Agenda 2027: quedan [N] sábados</p>
+<a href="#fecha" onClick="{{closeMenu}}" style="display:flex;justify-content:center;align-items:center;min-height:52px;background:#141210;color:#F2EEE8;border-radius:999px;font-weight:700">Revisa tu fecha →</a>
+</div></sc-if>
+<h1 class="d theme hero-h1" style="margin:56px 0 0;text-align:center;font-size:clamp(56px,14vw,220px);color:{{word}}">River G.</h1>
+<div class="loop hero-pic" style="position:absolute;left:50%;top:300px;width:300px;height:390px;margin-left:-150px;animation:float 6s ease-in-out infinite;box-shadow:0 30px 60px rgba(0,0,0,.35);background:#141210">
+<sc-for list="{{photos}}" as="p" hint-placeholder-count="4"><img class="fade" src="{{p.src}}" alt="{{p.alt}}" aria-hidden="{{p.hidden}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{p.op}}"></sc-for>
+</div>
+<div class="hero-foot" style="margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;position:relative;z-index:2">
+<div style="max-width:380px">
+<p class="ey" style="margin:0 0 12px">DJ para bodas, XV y fiestas · Monterrey</p>
+<p style="margin:0 0 20px;font-size:18px;font-weight:500">Tú pones la fecha, yo pongo la pista. Armamos la música juntos y leo a la gente toda la noche.</p>
+<a href="#fecha" class="cta" style="display:inline-flex;align-items:center;gap:10px;background:{{ink}};color:{{bg}};padding:14px 22px;border-radius:999px;font-weight:700;min-height:48px;box-sizing:border-box">Revisa si tu fecha está libre →</a>
+</div>
+<div style="text-align:right">
+<p class="ey" style="margin:0 0 10px">Momento: {{name}}</p>
+<div role="group" aria-label="Cambiar momento de la noche" style="display:flex;gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4"><button type="button" aria-label="Momento: {{c.name}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="width:44px;height:44px;border-radius:10px;cursor:pointer;background:{{c.bg}};border:{{c.bw}} solid {{ink}}"></button></sc-for>
+<button type="button" onClick="{{togglePause}}" aria-pressed="{{pausedStr}}" style="height:44px;padding:0 16px;border-radius:10px;cursor:pointer;background:transparent;color:{{ink}};border:1px solid {{ink}};font:inherit;font-size:13px;font-weight:700">{{pauseLabel}}</button>
+</div>
+</div>
+</div>
+</section>
+
+<div style="background:#141210;color:#F2B134;padding:16px 0;overflow:hidden"><p class="vh">Géneros: reggaetón, cumbia, pop en español, house, 2000s y rock en tu idioma.</p>
+<div class="d loop tickr" aria-hidden="true" style="display:flex;width:max-content;gap:40px;font-size:28px;letter-spacing:0;animation:tick 26s linear infinite"><span>Reggaetón ✦ Cumbia ✦ Pop en español ✦ House ✦ 2000s ✦ Rock en tu idioma ✦</span><span>Reggaetón ✦ Cumbia ✦ Pop en español ✦ House ✦ 2000s ✦ Rock en tu idioma ✦</span></div>
+</div>
+
+<section class="build" style="background:#F2B134;padding:120px 32px 110px;text-align:center">
+<p class="d" aria-hidden="true" style="margin:0;font-size:clamp(64px,15vw,230px);white-space:nowrap">
+<span class="L" style="display:inline-block;color:#E4572E;--x:-420px;--y:180px;--r:-50deg"><span class="beat loop" style="animation-delay:0.00s">R</span></span><span class="L" style="display:inline-block;--x:-160px;--y:-220px;--r:30deg"><span class="beat loop" style="animation-delay:0.12s">I</span></span><span class="L" style="display:inline-block;color:#2F49D1;--x:40px;--y:260px;--r:-25deg"><span class="beat loop" style="animation-delay:0.24s">V</span></span><span class="L" style="display:inline-block;color:#E4572E;--x:180px;--y:-200px;--r:45deg"><span class="beat loop" style="animation-delay:0.36s">E</span></span><span class="L" style="display:inline-block;--x:360px;--y:200px;--r:-35deg"><span class="beat loop" style="animation-delay:0.48s">R</span></span><span style="display:inline-block;width:0.35em"></span><span class="L" style="display:inline-block;color:#2F49D1;--x:520px;--y:-160px;--r:60deg"><span class="beat loop" style="animation-delay:0.60s">G</span></span><span class="L" style="display:inline-block;width:0.24em;height:0.24em;vertical-align:baseline;margin-left:0.04em;--x:700px;--y:120px;--r:180deg"><span class="loop" style="display:block;width:100%;height:100%;border-radius:50%;background:#141210;position:relative;animation:spin 1.6s linear infinite"><span style="position:absolute;inset:30%;border-radius:50%;background:#E4572E"></span><span style="position:absolute;top:12%;left:46%;width:8%;height:18%;background:#F2EEE8;border-radius:2px"></span></span></span>
+</p>
+<p class="h" style="margin:40px auto 0;max-width:620px;font-size:28px">Una noche buena se arma pieza por pieza.</p>
+</section>
+
+<section id="celebras" style="background:#141210;color:#F2EEE8">
+<div class="wrap" style="padding-top:120px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+<div style="flex:1 1 380px">
+<h2 class="h h2 rise" style="margin:0 0 36px;font-size:72px">¿Qué se festeja?</h2>
+<ul style="list-style:none;margin:0;padding:0">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5"><li class="sl"><button type="button" class="opt h" onClick="{{e.pick}}" onMouseEnter="{{e.pick}}" aria-pressed="{{e.on}}" style="font-size:34px;color:{{e.color}}">{{e.arrow}}{{e.name}}</button></li></sc-for>
+</ul>
+</div>
+<div class="sr" style="flex:1 1 480px;min-width:0;background:#1F1C19;border-radius:20px;overflow:hidden">
+<div class="evpic" style="position:relative;height:380px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5"><img class="fade kb loop" src="{{e.src}}" alt="{{e.alt}}" aria-hidden="{{e.hidden}}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:{{e.op}}"></sc-for>
+</div>
+<div style="padding:28px 32px 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div style="max-width:360px"><p class="h" style="margin:0 0 8px;font-size:32px">{{active.name}}</p><p style="margin:0;color:#B3ACA2">{{active.text}}</p></div>
+<p style="margin:0;color:#F2B134;font-weight:700">Desde $[PRECIO]</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="setlist" style="background:#2F49D1;color:#F2EEE8">
+<div class="wrap" style="padding-top:120px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:64px">
+<div style="flex:1 1 360px">
+<h2 class="h h2 rise" style="margin:0;font-size:72px">Tu noche,<br><em style="color:#F2B134">rola por rola.</em></h2>
+<p style="margin:28px 0 0;font-size:18px;max-width:380px;color:#DCE1FA">Antes de tu evento armamos juntos el plan: qué suena en la cena, en el vals y cuándo se prende la pista.</p>
+</div>
+<ol style="flex:1 1 520px;list-style:none;margin:0;padding:0 0 0 28px;font-size:20px;font-weight:600;position:relative" class="setl"><li aria-hidden="true" class="grow" style="position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:#F2B134;transform-origin:top"></li>
+<li class="rise" style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(242,238,232,.25)"><span>Recepción y cóctel</span><span style="color:#DCE1FA">20:00</span></li>
+<li class="rise" style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(242,238,232,.25)"><span>Entrada de novios</span><span style="color:#DCE1FA">21:30</span></li>
+<li class="rise" style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(242,238,232,.25)"><span>Vals y humo</span><span style="color:#DCE1FA">22:45</span></li>
+<li class="rise" style="display:flex;justify-content:space-between;padding:20px 22px;margin:8px -22px;background:#F2B134;color:#141210;border-radius:14px"><span class="h" style="font-size:26px;display:flex;align-items:center;gap:14px">Se abre la pista<span aria-hidden="true" style="display:inline-flex;gap:3px;align-items:flex-end;height:18px"><span class="bar loop"></span><span class="bar loop" style="animation-delay:-.3s"></span><span class="bar loop" style="animation-delay:-.6s"></span><span class="bar loop" style="animation-delay:-.15s"></span></span></span><span>23:00</span></li>
+<li class="rise" style="display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(242,238,232,.25)"><span>Hora loca</span><span style="color:#DCE1FA">00:30</span></li>
+<li class="rise" style="display:flex;justify-content:space-between;padding:18px 0"><span>Último set</span><span style="color:#DCE1FA">02:00</span></li>
+<li style="padding-top:14px;font-size:13px;font-weight:500;color:#DCE1FA">Ejemplo de una boda de 150 invitados.</li>
+</ol>
+</div>
+</section>
+
+<section id="paquetes" style="background:#F2EEE8">
+<div class="wrap" style="padding-top:120px;padding-bottom:120px">
+<h2 class="h h2 rise" style="margin:0 0 56px;font-size:72px">Precios claros,<br><em style="color:#E4572E">sin letra chiquita.</em></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+<div class="fan" style="--f:-8deg;display:flex"><article class="card" style="flex:1;background:#141210;color:#F2EEE8;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px"><h3 class="d" style="margin:0;font-size:44px">Casa</h3><p style="margin:0;color:#B3ACA2">Fiestas en casa hasta [80] invitados · 4 h · sonido y luces.</p><p class="h" style="margin:auto 0 0;font-size:36px">$[PRECIO]</p></article></div>
+<div class="fan" style="--f:0deg;display:flex"><article class="card" style="flex:1;background:#E4572E;color:#141210;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px;position:relative"><span class="ey" style="position:absolute;top:-14px;right:24px;background:#F2B134;padding:8px 12px;border-radius:999px;transform:rotate(4deg)">El más pedido</span><h3 class="d" style="margin:0;font-size:44px">Pista</h3><p style="margin:0">Bodas y XV hasta [150] invitados · 5 h · humo y coordinación de momentos.</p><p class="h" style="margin:auto 0 0;font-size:36px">$[PRECIO]</p></article></div>
+<div class="fan" style="--f:8deg;display:flex"><article class="card" style="flex:1;background:#F2B134;color:#141210;border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:16px"><h3 class="d" style="margin:0;font-size:44px">Full</h3><p style="margin:0">Eventos grandes · 6 h o más · pista iluminada o pantalla con aliados.</p><p class="h" style="margin:auto 0 0;font-size:36px">A cotizar</p></article></div>
+</div>
+</div>
+</section>
+
+<section style="background:#E4572E;position:relative">
+<div class="wrap" style="padding-top:110px;padding-bottom:120px;display:flex;flex-direction:column;gap:16px">
+<div style="position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><h2 class="h h2" style="margin:0;font-size:72px">Lo que dicen en la pista.</h2><p style="margin:20px 0 0;font-size:13px">Reseñas de ejemplo. Se reemplazan por reseñas reales.</p></div>
+<div style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;padding-top:64px">
+<sc-for list="{{passes}}" as="p" hint-placeholder-count="3"><div class="drop"><figure class="loop" style="margin:0;width:220px;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:sway {{p.dur}} ease-in-out infinite;--r:{{p.rot}}">
+<span aria-hidden="true" style="width:3px;height:{{p.cord}};background:#141210"></span>
+<div style="background:#F2EEE8;border-radius:14px;overflow:hidden;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.25)">
+<div style="background:#141210;color:#F2B134;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><span class="d" style="font-size:16px;letter-spacing:0">River G.</span><span class="ey" style="font-size:11px;color:#F2EEE8">Acceso total</span></div>
+<blockquote style="margin:0;padding:18px 16px 8px;font-size:16px;font-weight:600;line-height:1.35">“{{p.quote}}”</blockquote>
+<figcaption style="padding:0 16px 18px;font-size:13px;color:#57534D">{{p.who}}</figcaption>
+</div>
+</figure></div></sc-for>
+</div>
+</div>
+</section>
+
+<section id="preguntas" style="background:#F2B134">
+<div class="wrap" style="padding-top:120px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div style="flex:1 1 320px"><h2 class="h h2 rise" style="margin:0;font-size:72px">Lo que todos <em style="color:#A82E14">preguntan.</em></h2><p style="margin:24px 0 0;max-width:320px;font-weight:500">¿Algo más? Escríbeme por WhatsApp y te contesto el mismo día.</p></div>
+<div style="flex:2 1 560px;min-width:0;border-top:2px solid #141210">
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="6"><div class="sl" style="border-bottom:2px solid #141210">
+<button type="button" class="faq fq" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;padding:24px 0;font:inherit;font-size:22px;font-weight:700;text-align:left;cursor:pointer;color:#141210;min-height:44px">{{q.q}}<span aria-hidden="true" style="flex:none;width:44px;height:44px;border-radius:50%;background:{{q.dot}};color:{{q.plus}};display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:400;transition:transform .35s ease,background-color .35s ease;transform:rotate({{q.rot}})">+</span></button>
+<div style="display:grid;grid-template-rows:{{q.rows}};visibility:{{q.vis}};transition:grid-template-rows .4s ease,visibility .4s"><div style="overflow:hidden"><p style="margin:0 0 24px;max-width:620px;font-size:17px;font-weight:500">{{q.a}}</p></div></div>
+</div></sc-for>
+</div>
+</div>
+</section>
+
+<section id="fecha" style="background:#141210;color:#F2EEE8">
+<div class="wrap" style="padding-top:120px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:56px;align-items:flex-end">
+<h2 class="d bigq" style="flex:1 1 420px;margin:0;font-size:clamp(64px,9vw,128px)"><span class="sl" style="display:inline-block">¿Qué</span> <span class="sr" style="display:inline-block">fecha</span> <span class="rise" style="display:inline-block;color:#F2B134">traes?</span></h2>
+<form class="fform" style="flex:1 1 440px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Fecha<input type="date"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Evento<select><option>Boda</option><option>XV años</option><option>Fiesta privada</option><option>Empresa</option></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Invitados<input type="number" placeholder="120"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700">Salón<input type="text" placeholder="Salón o quinta"></label>
+<button type="button" class="cta" style="grid-column:1 / -1;background:#E4572E;color:#141210;border:0;border-radius:999px;padding:18px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;min-height:56px">Enviar por WhatsApp →</button>
+</form>
+</div>
+<div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:36px;border-top:1px solid #2A2826;font-size:14px;color:#8F897F">
+<span>Hecho en Monterrey · Toda el área metropolitana</span><span style="display:flex;gap:22px"><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></span>
+</div>
+</section>
+<a href="#fecha" class="m-cta">Revisa tu fecha por WhatsApp →</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"autoplay":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":6400}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const rm = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) this.setState({ paused: true });
+    this.timer = setInterval(() => {
+      const s = this.state || {};
+      if (this.props.autoplay === false || s.paused) return;
+      this.setState({ i: ((s.i || 0) + 1) % 4 });
+    }, 3800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const s = this.state || {};
+    const B = '/_blob/';
+    const themes = [
+      { name: 'Hora loca', bg: '#E4572E', word: '#F2EEE8', ink: '#141210', src: B + '4ffb79a325952a8409b9b4c8ef6c8d45', alt: 'Pista con las manos arriba bajo luces rojas' },
+      { name: 'Vals', bg: '#F2B134', word: '#A82E14', ink: '#141210', src: B + '109d93e8807508da07d8f06641c8b5cf', alt: 'Humo bajo y luz blanca para el vals' },
+      { name: 'Último set', bg: '#2F49D1', word: '#F2B134', ink: '#F2EEE8', src: B + 'b3842524d246547977e55acc60131b95', alt: 'Pista con luces azules' },
+      { name: 'Cena', bg: '#141210', word: '#E4572E', ink: '#F2EEE8', src: B + '21145a5ce62f226e93fe18765caa83d3', alt: 'Quinta de noche con focos colgantes' }
+    ];
+    const i = (s.i || 0) % 4;
+    const t = themes[i];
+    const evs = [
+      { name: 'Bodas', text: 'Cena tranquila, fiesta con todo. Coordino entradas, brindis y vals con tu planner.', src: B + '109d93e8807508da07d8f06641c8b5cf' },
+      { name: 'XV años', text: 'Lo que ella quiere escuchar y lo que baila la familia, con cada momento bien marcado.', src: B + 'da1e65323ea0f8d85657e5e9b22a6d38' },
+      { name: 'Cumpleaños', text: 'De la carne asada al antro: empieza tranqui y sube cuando la gente lo pide.', src: B + '4ffb79a325952a8409b9b4c8ef6c8d45' },
+      { name: 'Posadas', text: 'Música para convivir y una pista que se arma sola después de la cena.', src: B + '21145a5ce62f226e93fe18765caa83d3' },
+      { name: 'Empresa', text: 'Cenas de equipo y lanzamientos: ambiente a volumen de plática y cierre con fiesta.', src: B + '2f616f2fc486d02148246fc23b24cb8b' }
+    ];
+    const a = (s.e || 0);
+    const paused = !!s.paused;
+    const menu = !!s.menu;
+    return {
+      menuOpen: menu, menuStr: menu ? 'true' : 'false', menuLabel: menu ? 'Cerrar' : 'Menú',
+      toggleMenu: () => this.setState({ menu: !menu }), closeMenu: () => this.setState({ menu: false }),
+      rootClass: paused ? 'paused' : '', pausedStr: paused ? 'true' : 'false', pauseLabel: paused ? 'Reanudar animación' : 'Pausar animación',
+      togglePause: () => this.setState({ paused: !paused }),
+      bg: t.bg, word: t.word, ink: t.ink, name: t.name,
+      photos: themes.map((x, k) => ({ src: x.src, alt: x.alt, op: k === i ? 1 : 0, hidden: k === i ? 'false' : 'true' })),
+      chips: themes.map((x, k) => ({ name: x.name, bg: x.bg, bw: k === i ? '3px' : '1px', on: k === i ? 'true' : 'false', pick: () => this.setState({ i: k }) })),
+      events: evs.map((x, k) => ({ ...x, alt: x.name + ': ' + x.text, hidden: k === a ? 'false' : 'true', on: k === a ? 'true' : 'false', op: k === a ? 1 : 0, color: k === a ? '#F2EEE8' : '#7D776F', arrow: k === a ? '→ ' : '', pick: () => this.setState({ e: k }) })),
+      active: evs[a],
+      faqs: [
+        ['¿Con cuánta anticipación debo apartar?', 'Lo ideal son [3] meses para bodas y XV. Si tu fecha es antes, escríbeme: puede estar libre.'],
+        ['¿Cuánto es el anticipo y cuándo se liquida?', '[X]% para apartar tu fecha y el resto [X] días antes del evento. Todo va por contrato.'],
+        ['¿Qué necesitas del salón?', 'Un espacio de [3×2 m] cerca de la pista, una toma de corriente y acceso 2 horas antes para montar y probar.'],
+        ['¿Puedo elegir las canciones?', 'Claro. En la plática de música me das tus imprescindibles y tus prohibidas; el resto lo armo leyendo la pista.'],
+        ['¿Qué pasa si la fiesta se alarga?', 'Se puede extender ahí mismo: la hora extra cuesta $[PRECIO] y se paga al final del evento.'],
+        ['¿Cobras traslado fuera de Monterrey?', 'El área metropolitana va incluida. Santiago, Allende y fuera de Nuevo León se cotizan aparte.']
+      ].map((x, k) => {
+        const o = (s.f === undefined ? 0 : s.f) === k;
+        return { q: x[0], a: x[1], open: o ? 'true' : 'false', vis: o ? 'visible' : 'hidden', rows: o ? '1fr' : '0fr', rot: o ? '45deg' : '0deg', dot: o ? '#141210' : 'transparent', plus: o ? '#F2B134' : '#141210', toggle: () => this.setState({ f: o ? -1 : k }) };
+      }),
+      passes: [
+        { quote: '[Lo que pasó en la pista y por qué lo recomiendan.]', who: '[Nombre] · Boda, [Salón]', rot: '-5deg', dur: '5s', cord: '60px' },
+        { quote: '[Testimonio corto de unos XV.]', who: '[Nombre] · XV años, [Salón]', rot: '4deg', dur: '6s', cord: '110px' },
+        { quote: '[Testimonio de una fiesta privada o posada.]', who: '[Nombre] · Posada, [Empresa]', rot: '-3deg', dur: '5.5s', cord: '40px' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
