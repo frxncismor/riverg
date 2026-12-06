@@ -17,4 +17,6 @@ input[type=date]::-webkit-datetime-edit { padding: 0; }
 .fform label { min-width: 0; }
 :focus-visible { outline: 3px solid var(--hueso); outline-offset: 2px; box-shadow: 0 0 0 6px var(--negro); }
 
+@media (max-width: 760px) { html { scroll-padding-bottom: 88px; } }
+
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
