@@ -41,12 +41,17 @@ import { faq } from '../content/site';
 </style>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('#preguntas .fq').forEach((b) => {
+  import { alternar } from '../lib/faq';
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#preguntas .item'));
+  const botones = items.map((it) => it.querySelector<HTMLButtonElement>('.fq')!);
+  let abierta = items.findIndex((it) => it.classList.contains('open'));
+  botones.forEach((b, k) => {
     b.addEventListener('click', () => {
-      const item = b.closest('.item')!;
-      const abrir = !item.classList.contains('open');
-      item.classList.toggle('open', abrir);
-      b.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      abierta = alternar(abierta, k);
+      items.forEach((it, j) => {
+        it.classList.toggle('open', j === abierta);
+        botones[j].setAttribute('aria-expanded', j === abierta ? 'true' : 'false');
+      });
     });
   });
 </script>
