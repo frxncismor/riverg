@@ -4,36 +4,29 @@ import '@fontsource-variable/archivo/wdth-italic.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
-import { P, seo, hero, footer } from '../content/site';
-import { esMarcador } from '../lib/marcador';
+import { P, seo, hero, footer, faq } from '../content/site';
+import { construirJsonLd } from '../lib/jsonld';
 
 const url = P.dominio;
 const ogImagen = `${url}/og.jpg`;
 
-// JSON-LD: teléfono, redes y precios solo cuando ya no son marcadores.
-const sameAs = footer.redes.map((r) => r.href).filter((h) => h.startsWith('http') && !esMarcador(h) && !h.includes('wa.me'));
-const jsonLd: Record<string, unknown> = {
-  '@context': 'https://schema.org',
-  '@type': 'EntertainmentBusiness',
-  name: hero.titulo,
-  description: seo.description,
-  url,
-  image: ogImagen,
-  areaServed: seo.areaServida.map((name) => ({ '@type': 'Place', name })),
-};
-if (!esMarcador(P.whatsapp)) jsonLd.telephone = `+${P.whatsapp}`;
-if (sameAs.length) jsonLd.sameAs = sameAs;
-if (!esMarcador(P.precio.casa) && !esMarcador(P.precio.pista)) jsonLd.priceRange = `${P.precio.casa}–${P.precio.pista}`;
+const jsonLd = construirJsonLd({
+  url, ogImagen, name: hero.titulo, description: seo.description, areaServida: seo.areaServida,
+  whatsapp: P.whatsapp, redes: footer.redes.map((r) => r.href), precio: P.precio, faq: faq.lista,
+});
 ---
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.title}</title>
     <meta name="description" content={seo.description} />
     <link rel="canonical" href={`${url}/`} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#141210" />
 
     <meta property="og:type" content="website" />
