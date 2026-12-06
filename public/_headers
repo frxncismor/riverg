@@ -6,3 +6,7 @@
 
 /og.jpg
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Sin dominio final: no indexar (quitar esta regla al conectarlo; ver README)
+/*
+  X-Robots-Tag: noindex, nofollow

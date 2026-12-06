@@ -5,7 +5,6 @@ describe('site.ts toma los datos de datos.json', () => {
   it('P conserva los valores de siempre', () => {
     expect(P).toEqual({
       sabadosLibres: '[N]', whatsapp: '52[NUMERO]', instagram: '#', tiktok: '#',
-      dominio: 'https://riverg.c19de1c.workers.dev',
       precio: { casa: '$[PRECIO]', pista: '$[PRECIO]', horaExtra: '$[PRECIO]',
         desde: { bodas: '$[PRECIO]', xv: '$[PRECIO]', cumple: '$[PRECIO]', posadas: '$[PRECIO]', empresa: '$[PRECIO]' } },
       invitados: { casa: '[80]', pista: '[150]' },

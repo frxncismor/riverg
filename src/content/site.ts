@@ -9,7 +9,6 @@ export interface Datos {
   whatsapp: string;                  // solo dígitos, con lada 52
   instagram: string;
   tiktok: string;
-  dominio: string;                   // canonical, OG y JSON-LD
   precio: {
     casa: string; pista: string; horaExtra: string;
     desde: { bodas: string; xv: string; cumple: string; posadas: string; empresa: string };
@@ -36,7 +35,6 @@ export const P = {
   whatsapp: datos.whatsapp,
   instagram: datos.instagram,
   tiktok: datos.tiktok,
-  dominio: datos.dominio,
   precio: datos.precio,
   invitados: datos.invitados,
   anticipacionMeses: datos.anticipacionMeses,
