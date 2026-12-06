@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { HERO_ANCHO as ANCHO, HERO_ALTO as ALTO } from '../lib/heroFoto';
+import { HERO_ANCHO as ANCHO, HERO_ALTO as ALTO, HERO_WIDTHS, HERO_SIZES } from '../lib/heroFoto';
 import { hero } from '../content/site';
 import Nav from './Nav.astro';
 
@@ -21,6 +21,7 @@ const datos = JSON.stringify({
   <div class="loop hero-pic">
     {T.map((m, k) => (
       <Image class="fade foto" src={m.foto} alt={m.alt} width={ANCHO} height={ALTO}
+        widths={HERO_WIDTHS} sizes={HERO_SIZES}
         loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined}
         decoding={k === 0 ? 'sync' : 'async'}
         aria-hidden={k === 0 ? 'false' : 'true'} style={`opacity:${k === 0 ? 1 : 0}`} />
