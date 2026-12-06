@@ -1,0 +1,27 @@
+{
+  "sabadosLibres": "[N]",
+  "whatsapp": "52[NUMERO]",
+  "instagram": "#",
+  "tiktok": "#",
+  "dominio": "https://riverg.c19de1c.workers.dev",
+  "precio": {
+    "casa": "$[PRECIO]",
+    "pista": "$[PRECIO]",
+    "horaExtra": "$[PRECIO]",
+    "desde": { "bodas": "$[PRECIO]", "xv": "$[PRECIO]", "cumple": "$[PRECIO]", "posadas": "$[PRECIO]", "empresa": "$[PRECIO]" }
+  },
+  "invitados": { "casa": "[80]", "pista": "[150]" },
+  "anticipacionMeses": "[3]",
+  "anticipoPct": "[X]%",
+  "diasLiquidar": "[X]",
+  "espacioCabina": "[3×2 m]",
+  "resenas": [
+    { "cita": "[Lo que pasó en la pista y por qué lo recomiendan.]", "nombre": "[Nombre]", "evento": "Boda", "lugar": "[Salón]" },
+    { "cita": "[Testimonio corto de unos XV.]", "nombre": "[Nombre]", "evento": "XV años", "lugar": "[Salón]" },
+    { "cita": "[Testimonio de una fiesta privada o posada.]", "nombre": "[Nombre]", "evento": "Posada", "lugar": "[Empresa]" }
+  ],
+  "fotos": {
+    "hero": { "horaLoca": "pista-roja.webp", "vals": "vals.webp", "ultimoSet": "pista-azul.webp", "cena": "quinta.webp" },
+    "eventos": { "bodas": "vals.webp", "xv": "xv.webp", "cumple": "pista-roja.webp", "posadas": "quinta.webp", "empresa": "cabina.webp" }
+  }
+}

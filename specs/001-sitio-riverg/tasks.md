@@ -35,3 +35,11 @@ Formato: `T-xxx [dueño] descripción (archivos)`. Cada bloque toca solo sus arc
 - [x] T-035 `Faq.astro` (`#preguntas`): acordeón `aria-expanded`, `visibility:hidden` en cerradas, primera abierta sin JS.
 - [x] T-036 `DateForm.astro` (`#fecha`) + footer: formulario con errores `aria-describedby`/`aria-invalid`, foco al primer error, `wa.me` en pestaña nueva, `padding-bottom` 76px en ≤760px.
 - [ ] T-037 `npm test` verde y revisión visual a 1440px y 390px.
+
+## Bloque D — datos en JSON (implementador-6)
+
+- [x] T-040 `src/content/datos.json` con los valores actuales y tipos `Datos` en `site.ts`.
+- [x] T-041 `src/lib/fotos.ts` (`resolverFoto`, error claro si no existe) con tests.
+- [x] T-042 `esMarcador` en `src/lib/marcador.ts` con tests; `Base.astro` lo importa.
+- [x] T-043 README: sección "Datos del sitio" (campos, cómo cambiarlos, fotos, pendientes).
+- [x] T-044 Verificado: `dist/index.html` con texto, alts y JSON-LD idénticos a antes.

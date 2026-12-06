@@ -48,3 +48,7 @@ Cada bloque edita solo sus archivos para no pisarse.
 ## Verificación
 
 `npm run build` limpio, `npm test`, revisión visual a 1440px y 390px contra el prototipo.
+
+## Datos en JSON
+
+`src/content/datos.json` guarda los datos editables; `site.ts` lo importa tipado con la interfaz `Datos` (`astro check` falla si falta un campo o cambia de tipo). Las fotos se nombran en el JSON y `site.ts` las resuelve con `import.meta.glob` sobre `src/assets/photos/` (siguen pasando por `astro:assets`; nombre inexistente = error de build, `src/lib/fotos.ts`). `esMarcador` vive en `src/lib/marcador.ts`.
