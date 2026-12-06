@@ -1,0 +1,63 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+import { P, seo, hero, footer, faq } from '../content/site';
+import { construirJsonLd } from '../lib/jsonld';
+
+// Única fuente del dominio: `site` de astro.config.mjs.
+// Props opcionales: sin ellas la página es la home (canonical, OG y JSON-LD); `home={false}` los omite.
+interface Props { titulo?: string; descripcion?: string; noindex?: boolean; home?: boolean }
+const { titulo = seo.title, descripcion = seo.description, noindex = false, home = true } = Astro.props;
+const url = Astro.site!.origin;
+const ogImagen = `${url}/og.jpg`;
+
+const jsonLd = home ? construirJsonLd({
+  url, ogImagen, name: hero.titulo, description: seo.description, areaServida: seo.areaServida,
+  whatsapp: P.whatsapp, redes: footer.redes.map((r) => r.href), precio: P.precio, faq: faq.lista,
+}) : null;
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {home && <link rel="canonical" href={`${url}/`} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#141210" />
+
+    {home && (<>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={`${url}/`} />
+    <meta property="og:image" content={ogImagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={ogImagen} />
+    <meta name="twitter:image:alt" content={seo.ogAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    </>)}
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="root"><slot /></div>
+  </body>
+</html>
+
+<style is:global>
+  .root { font-family: 'Archivo Variable', 'Archivo', sans-serif; color: var(--negro); font-size: 16px; line-height: 1.55; overflow: hidden; }
+</style>

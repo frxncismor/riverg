@@ -1,0 +1,32 @@
+:root {
+  /* Colores (HANDOFF §2): no cambiar, ya pasan WCAG AA */
+  --negro: #141210;
+  --hueso: #F2EEE8;
+  --naranja: #E4572E;
+  --ambar: #F2B134;
+  --azul: #2F49D1;
+  --rojo-profundo: #A82E14;
+  --gris-texto: #57534D;
+  --gris-oscuro: #B3ACA2;
+  --gris-inactivo: #7D776F;
+  --azul-claro: #DCE1FA;
+  --panel: #1F1C19;
+  --footer: #8F897F;
+
+  /* Radios */
+  --radio-chip: 10px;
+  --radio-input: 12px;
+  --radio-gafete: 14px;
+  --radio-card: 20px;
+  --radio-panel: 24px;
+  --radio-pildora: 999px;
+
+  /* Contenedor y espaciado */
+  --contenedor: 1240px;
+  --pad-x: 40px;
+  --pad-seccion: 120px;
+}
+
+@media (max-width: 760px) {
+  :root { --pad-x: 20px; }
+}

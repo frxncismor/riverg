@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import { HERO_ANCHO as ANCHO, HERO_ALTO as ALTO, HERO_WIDTHS, HERO_SIZES } from '../lib/heroFoto';
+import { hero } from '../content/site';
+import Nav from './Nav.astro';
+
+const T = hero.momentos;
+const t0 = T[0];
+const datos = JSON.stringify({
+  intervalo: hero.intervaloMs,
+  prefijo: hero.momentoPrefijo,
+  pausar: hero.pausar,
+  reanudar: hero.reanudar,
+  momentos: T.map((m) => ({ nombre: m.nombre, bg: m.bg, word: m.word, ink: m.ink })),
+});
+---
+<section id="inicio" class="theme hero" data-hero={datos}
+  style={`--bg:${t0.bg};--word:${t0.word};--ink:${t0.ink}`}>
+  <Nav />
+  <h1 class="d theme hero-h1">{hero.titulo}</h1>
+  <div class="loop hero-pic">
+    {T.map((m, k) => (
+      <Image class="fade foto" src={m.foto} alt={m.alt} width={ANCHO} height={ALTO}
+        widths={HERO_WIDTHS} sizes={HERO_SIZES}
+        loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'low'} hidden={k > 0}
+        decoding={k === 0 ? 'sync' : 'async'}
+        aria-hidden={k === 0 ? 'false' : 'true'} style={`opacity:${k === 0 ? 1 : 0}`} />
+    ))}
+  </div>
+  <div class="hero-foot">
+    <div class="txt">
+      <p class="ey etq">{hero.etiqueta}</p>
+      <p class="lead">{hero.texto}</p>
+      <a href="#fecha" class="cta btn">{hero.cta}</a>
+    </div>
+    <div class="ctl">
+      <p class="ey momento" id="hero-momento">{hero.momentoPrefijo}{t0.nombre}</p>
+      <div role="group" aria-label={hero.grupoAria} class="chips">
+        {T.map((m, k) => (
+          <button type="button" class="chip" data-i={k} aria-label={`${hero.momentoPrefijo}${m.nombre}`}
+            aria-pressed={k === 0 ? 'true' : 'false'}
+            style={`background:${m.bg};border-width:${k === 0 ? '3px' : '1px'}`}></button>
+        ))}
+        <button type="button" class="pausa" id="hero-pausa" aria-pressed="false">{hero.pausar}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 860px; background: var(--bg); color: var(--ink); padding: 20px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; }
+  .hero-h1 { margin: 56px 0 0; text-align: center; font-size: clamp(56px, 14vw, 220px); color: var(--word); }
+  .hero-pic { position: absolute; left: 50%; top: 300px; width: 300px; height: 390px; margin-left: -150px; animation: float 6s ease-in-out infinite; box-shadow: 0 30px 60px rgba(0,0,0,.35); background: #141210; }
+  .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; position: relative; z-index: 2; }
+  .txt { max-width: 380px; }
+  .etq { margin: 0 0 12px; }
+  .lead { margin: 0 0 20px; font-size: 18px; font-weight: 500; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); padding: 14px 22px; border-radius: 999px; font-weight: 700; min-height: 48px; box-sizing: border-box; }
+  .ctl { text-align: right; }
+  .momento { margin: 0 0 10px; }
+  .chips { display: flex; gap: 8px; }
+  .chip { flex: none; width: 44px; min-width: 44px; height: 44px; border-radius: 10px; cursor: pointer; border-style: solid; border-color: var(--ink); }
+  .pausa { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--ink); border: 1px solid var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
+
+  @media (max-width: 389px) {
+    .chips { flex-wrap: wrap; }
+  }
+  @media (min-width: 761px) and (max-width: 850px) {
+    .hero { min-height: 1010px; }
+  }
+  @media (min-width: 851px) and (max-width: 1130px) {
+    .hero { min-height: 920px; }
+  }
+  @media (max-width: 760px) {
+    .hero { padding: 14px 14px 28px; min-height: 0; }
+    .hero-h1 { font-size: 12.5vw; margin-top: 36px; }
+    .hero-pic { position: relative; left: auto; top: auto; margin: 28px auto 0; width: 230px; height: 290px; }
+    .hero-foot { margin-top: 8px; flex-direction: column; align-items: flex-start; }
+    .hero-foot > div { text-align: left; }
+  }
+</style>
+
+<script>
+  import { siguiente, etiquetaPausa } from '../lib/hero';
+
+  const sec = document.getElementById('inicio');
+  if (sec?.dataset.hero) {
+    const d = JSON.parse(sec.dataset.hero);
+    const fotos = [...sec.querySelectorAll<HTMLElement>('.foto')];
+    const chips = [...sec.querySelectorAll<HTMLButtonElement>('.chip')];
+    const momento = document.getElementById('hero-momento')!;
+    const botonPausa = document.getElementById('hero-pausa')!;
+    let i = 0;
+    let pausado = false;
+    let timer: number | undefined;
+
+    let ficha = 0;
+    const cambiarFoto = (k: number) => {
+      const f = fotos[k] as HTMLImageElement;
+      const aplicar = () => {
+        if (ficha !== yo) return;
+        fotos.forEach((g, n) => {
+          g.style.opacity = n === k ? '1' : '0';
+          g.setAttribute('aria-hidden', n === k ? 'false' : 'true');
+        });
+      };
+      const yo = ++ficha;
+      f.hidden = false;
+      if (f.complete) aplicar();
+      else f.decode().catch(() => {}).then(aplicar);
+    };
+    const mostrar = (k: number) => {
+      i = k;
+      const m = d.momentos[k];
+      sec.style.setProperty('--bg', m.bg);
+      sec.style.setProperty('--word', m.word);
+      sec.style.setProperty('--ink', m.ink);
+      cambiarFoto(k);
+      chips.forEach((c, n) => {
+        c.setAttribute('aria-pressed', n === k ? 'true' : 'false');
+        c.style.borderWidth = n === k ? '3px' : '1px';
+      });
+      momento.textContent = d.prefijo + m.nombre;
+    };
+    const parar = () => { if (timer !== undefined) { clearInterval(timer); timer = undefined; } };
+    const arrancar = () => {
+      parar();
+      timer = window.setInterval(() => mostrar(siguiente(i, d.momentos.length)), d.intervalo);
+    };
+    const poner = (p: boolean) => {
+      pausado = p;
+      document.documentElement.classList.toggle('paused', p);
+      botonPausa.textContent = etiquetaPausa(p, d);
+      botonPausa.setAttribute('aria-pressed', String(p));
+      if (p) parar(); else arrancar();
+    };
+
+    chips.forEach((c) => c.addEventListener('click', () => mostrar(Number(c.dataset.i))));
+    botonPausa.addEventListener('click', () => poner(!pausado));
+    // Las fotos 2-4 no compiten con la LCP: se revelan tras load (o al cambiar a ellas).
+    const revelar = () => fotos.forEach((f) => (f.hidden = false));
+    if (document.readyState === 'complete') revelar();
+    else window.addEventListener('load', revelar, { once: true });
+    poner(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  }
+</script>

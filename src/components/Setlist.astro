@@ -1,0 +1,50 @@
+---
+import { setlist } from '../content/site';
+---
+<section id="setlist" class="sl-sec">
+  <div class="wrap sl-in">
+    <div class="sl-izq">
+      <h2 class="h h2 rise">{setlist.titulo}<br /><em>{setlist.tituloEm}</em></h2>
+      <p class="sl-texto">{setlist.texto}</p>
+    </div>
+    <ol class="setl">
+      <li aria-hidden="true" class="grow barra"></li>
+      {setlist.horarios.map((h, k) => h.destacado ? (
+        <li class="rise dest">
+          <span class="h dest-n">{h.momento}
+            <span aria-hidden="true" class="eqw">
+              <span class="bar loop"></span><span class="bar loop" style="animation-delay:-.3s"></span><span class="bar loop" style="animation-delay:-.6s"></span><span class="bar loop" style="animation-delay:-.15s"></span>
+            </span>
+          </span>
+          <span>{h.hora}</span>
+        </li>
+      ) : (
+        <li class={`rise fila${k === setlist.horarios.length - 1 ? ' ultima' : ''}`}><span>{h.momento}</span><span class="hora">{h.hora}</span></li>
+      ))}
+      <li class="nota">{setlist.nota}</li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .sl-sec { background: var(--azul); color: var(--hueso); }
+  .sl-in { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 64px; }
+  .sl-izq { flex: 1 1 360px; }
+  .h2 { margin: 0; font-size: 72px; }
+  em { color: var(--ambar); }
+  .sl-texto { margin: 28px 0 0; font-size: 18px; max-width: 380px; color: var(--azul-claro); }
+  .setl { flex: 1 1 520px; list-style: none; margin: 0; padding: 0 0 0 28px; font-size: 20px; font-weight: 600; position: relative; }
+  .barra { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px; background: var(--ambar); transform-origin: top; }
+  .fila { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid rgba(242,238,232,.25); }
+  .ultima { border-bottom: 0; }
+  .hora { color: var(--azul-claro); }
+  .dest { display: flex; justify-content: space-between; padding: 20px 22px; margin: 8px -22px; background: var(--ambar); color: var(--negro); border-radius: var(--radio-gafete); }
+  .dest-n { font-size: 26px; display: flex; align-items: center; gap: 14px; }
+  .eqw { display: inline-flex; gap: 3px; align-items: flex-end; height: 18px; }
+  .nota { padding-top: 14px; font-size: 13px; font-weight: 500; color: var(--azul-claro); }
+  @media (max-width: 760px) {
+    .h2 { font-size: 44px; }
+    .setl { font-size: 17px; }
+    .dest { margin-right: -20px; }
+  }
+</style>

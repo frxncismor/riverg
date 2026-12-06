@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import { eventos } from '../content/site';
+const lista = eventos.lista;
+const a = lista[0];
+// Fotos verticales: recorte 1:1 centrado en el build (la caja las muestra con object-fit: cover, así que se ve igual).
+const recorte1x1 = (f: ImageMetadata) =>
+  f.height > f.width ? { width: f.width, height: f.width, fit: 'cover' as const, position: 'center' } : {};
+---
+<section id="celebras" class="ev">
+  <div class="wrap ev-in">
+    <div class="ev-izq">
+      <h2 class="h h2 rise">{eventos.titulo}</h2>
+      <ul>
+        {lista.map((e, k) => (
+          <li class="sl">
+            <button type="button" class="opt h" data-i={k} aria-pressed={k === 0 ? 'true' : 'false'}>
+              <span class="arrow">{k === 0 ? '→ ' : ''}</span>{e.nombre}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="sr ev-card">
+      <div class="evpic">
+        {lista.map((e, k) => (
+          <Image class="fade kb loop" src={e.foto} alt={`${e.nombre}: ${e.texto}`} loading="lazy" {...recorte1x1(e.foto)}
+            widths={[480, 640, 800, 1200]} sizes="(max-width:760px) calc(100vw - 40px), (max-width:1003px) calc(100vw - 80px), (max-width:1100px) 50vw, 600px" quality={70}
+            aria-hidden={k === 0 ? 'false' : 'true'} data-i={k} hidden={k !== 0} style={`opacity:${k === 0 ? 1 : 0}`} />
+        ))}
+      </div>
+      <div class="ev-info">
+        <div class="ev-txt">
+          <p class="h ev-nombre" id="ev-nombre">{a.nombre}</p>
+          <p class="ev-texto" id="ev-texto">{a.texto}</p>
+        </div>
+        <p class="ev-desde" id="ev-desde">{eventos.desdePrefijo}{a.desde}</p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="ev-data" set:html={JSON.stringify(lista.map((e) => ({ n: e.nombre, t: e.texto, d: eventos.desdePrefijo + e.desde })))} />
+</section>
+
+<style>
+  .ev { background: var(--negro); color: var(--hueso); }
+  .ev-in { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center; }
+  .ev-izq { flex: 1 1 380px; }
+  .h2 { margin: 0 0 36px; font-size: 72px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .opt { background: none; border: 0; padding: 6px 0; font: inherit; font-size: 34px; cursor: pointer; text-align: left; color: var(--gris-inactivo); transition: color .3s ease, transform .3s ease; }
+  .opt[aria-pressed='true'] { color: var(--hueso); }
+  .opt:hover { transform: translateX(8px); }
+  .ev-card { flex: 1 1 480px; min-width: 0; background: var(--panel); border-radius: var(--radio-card); overflow: hidden; }
+  .evpic { position: relative; height: 380px; }
+  .evpic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ev-info { padding: 28px 32px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .ev-txt { max-width: 360px; }
+  .ev-nombre { margin: 0 0 8px; font-size: 32px; }
+  .ev-texto { margin: 0; color: var(--gris-oscuro); }
+  .ev-desde { margin: 0; color: var(--ambar); font-weight: 700; }
+  @media (max-width: 760px) {
+    .h2 { font-size: 44px; }
+    .opt { font-size: 26px; }
+    .evpic { height: 240px; }
+  }
+</style>
+
+<script>
+  const root = document.getElementById('celebras');
+  if (root) {
+    const data = JSON.parse(document.getElementById('ev-data')!.textContent || '[]');
+    const btns = root.querySelectorAll<HTMLButtonElement>('.opt');
+    const imgs = root.querySelectorAll<HTMLImageElement>('.evpic img');
+    let ficha = 0;
+    const set = (k: number) => {
+      const yo = ++ficha;
+      const aplicarFoto = () => {
+        if (ficha !== yo) return;
+        imgs.forEach((im, j) => {
+          im.style.opacity = j === k ? '1' : '0';
+          im.setAttribute('aria-hidden', j === k ? 'false' : 'true');
+        });
+      };
+      imgs[k].hidden = false;
+      if (imgs[k].complete) aplicarFoto();
+      else imgs[k].decode().catch(() => {}).then(aplicarFoto);
+      btns.forEach((b, j) => {
+        b.setAttribute('aria-pressed', j === k ? 'true' : 'false');
+        b.querySelector('.arrow')!.textContent = j === k ? '→ ' : '';
+      });
+      root.querySelector('#ev-nombre')!.textContent = data[k].n;
+      root.querySelector('#ev-texto')!.textContent = data[k].t;
+      root.querySelector('#ev-desde')!.textContent = data[k].d;
+    };
+    btns.forEach((b, k) => {
+      b.addEventListener('click', () => set(k));
+      b.addEventListener('mouseenter', () => set(k));
+    });
+    // Las fotos ocultas se revelan (y empiezan a bajar, lazy) cuando la sección está a 600 px,
+    // pero el observer se crea solo tras `load` para que no compitan con la carga inicial.
+    const observar = () => {
+      new IntersectionObserver((es, o) => {
+        if (es.some((x) => x.isIntersecting)) { imgs.forEach((im) => (im.hidden = false)); o.disconnect(); }
+      }, { rootMargin: '600px 0px' }).observe(root);
+    };
+    if (document.readyState === 'complete') observar();
+    else window.addEventListener('load', observar, { once: true });
+  }
+</script>

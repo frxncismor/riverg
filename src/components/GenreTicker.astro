@@ -1,0 +1,14 @@
+---
+import { generos } from '../content/site';
+---
+<div class="gt">
+  <p class="vh">{generos.textoOculto}</p>
+  <div class="d loop tickr" aria-hidden="true"><span>{`${generos.cinta} `}</span><span>{`${generos.cinta} `}</span></div>
+</div>
+
+<style>
+  .gt { background: #141210; color: #F2B134; padding: 16px 0; overflow: hidden; }
+  .tickr { display: flex; width: max-content; gap: 0; font-size: 28px; letter-spacing: 0; animation: tick 26s linear infinite; }
+  .tickr span { white-space: pre; }
+  @media (max-width: 760px) { .tickr { font-size: 20px; } }
+</style>

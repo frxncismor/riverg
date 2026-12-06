@@ -1,0 +1,51 @@
+/* Copiado del prototipo (design/prototipo-motion.dc.html). Valores sin cambios. */
+.fade { transition: opacity .7s ease; }
+.theme { transition: background-color .7s ease, color .7s ease; }
+
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(-2deg); } }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes sway { 0%,100% { transform: rotate(var(--r)); } 50% { transform: rotate(calc(var(--r) * -0.6)); } }
+@keyframes tick { to { transform: translateX(-50%); } }
+@keyframes build { from { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } }
+@keyframes sl { from { transform: translateX(-90px); opacity: 0; } }
+@keyframes sr { from { transform: translateX(140px) rotate(4deg); opacity: 0; } }
+@keyframes drop { from { transform: translateY(-56px); } }
+@keyframes fan { from { transform: translateY(90px) rotate(var(--f)); opacity: 0; } }
+@keyframes zm { from { transform: scale(1.25); } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes eq { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+@keyframes kb { to { transform: scale(1.1); } }
+@keyframes beat {
+  0%,100% { transform: translateY(0) scale(1); }
+  12% { transform: translateY(-0.08em) scale(1.04, 0.96); }
+  24% { transform: translateY(0) scale(0.97, 1.03); }
+}
+
+/* Animaciones por scroll: sin soporte, todo queda en su estado final (visible). */
+@supports (animation-timeline: view()) {
+  .build { view-timeline-name: --b; }
+  .L { animation: build linear both; animation-timeline: --b; animation-range: entry 5% cover 45%; }
+  .rise, .sl, .sr, .drop, .fan, .zm, .grow { animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); }
+  .rise { animation-name: rise; animation-range: entry 0% entry 60%; }
+  .sl { animation-name: sl; animation-range: entry 0% entry 80%; }
+  .sr { animation-name: sr; animation-range: entry 0% cover 40%; }
+  .drop { animation-name: drop; animation-range: entry 15% cover 40%; }
+  .fan { animation-name: fan; animation-range: entry 0% cover 35%; }
+  .zm { animation-name: zm; animation-range: cover 0% cover 100%; }
+  .grow { animation-name: grow; animation-range: cover 15% cover 75%; }
+}
+
+.beat { display: inline-block; transform-origin: 50% 100%; animation: beat 1s cubic-bezier(.3,.7,.4,1) infinite; transition: color .2s; }
+.L { cursor: default; }
+.L:hover .beat { color: var(--hueso); animation-duration: .5s; }
+.kb { animation: kb 9s ease-in-out infinite alternate; }
+.bar { display: inline-block; width: 4px; height: 18px; background: var(--negro); transform-origin: bottom; animation: eq .9s ease-in-out infinite; }
+
+/* Botón "Pausar animación": .paused va en <html> (WCAG 2.2.2). */
+.paused .loop { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

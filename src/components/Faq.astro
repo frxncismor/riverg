@@ -1,0 +1,57 @@
+---
+import { faq } from '../content/site';
+---
+<section id="preguntas" class="fq-sec">
+  <div class="wrap fq-in">
+    <div class="fq-izq">
+      <h2 class="h h2 rise">{faq.titulo} <em>{faq.tituloEm}</em></h2>
+      <p class="fq-texto">{faq.texto}</p>
+    </div>
+    <div class="fq-lista">
+      {faq.lista.map((x, k) => (
+        <div class={`sl item${k === 0 ? ' open' : ''}`}>
+          <button type="button" class="faq fq" id={`fq-b${k}`} aria-expanded={k === 0 ? 'true' : 'false'} aria-controls={`fq-p${k}`}>
+            {x.q}<span aria-hidden="true" class="mas">+</span>
+          </button>
+          <div class="resp" id={`fq-p${k}`} role="region" aria-labelledby={`fq-b${k}`}><div class="resp-in"><p>{x.a}</p></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fq-sec { background: var(--ambar); }
+  .fq-in { padding-top: 120px; padding-bottom: 120px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .fq-izq { flex: 1 1 320px; }
+  .h2 { margin: 0; font-size: 72px; }
+  em { color: var(--rojo-profundo); }
+  .fq-texto { margin: 24px 0 0; max-width: 320px; font-weight: 500; }
+  .fq-lista { flex: 2 1 560px; min-width: 0; border-top: 2px solid var(--negro); }
+  .item { border-bottom: 2px solid var(--negro); }
+  .fq { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; background: none; border: 0; padding: 24px 0; font: inherit; font-size: 22px; font-weight: 700; text-align: left; cursor: pointer; color: var(--negro); min-height: 44px; transition: padding .25s ease; }
+  .fq:hover { padding-left: 8px; }
+  .mas { flex: none; width: 44px; height: 44px; border-radius: 50%; background: transparent; color: var(--negro); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 400; transition: transform .35s ease, background-color .35s ease; transform: rotate(0deg); }
+  .resp { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s ease, visibility .4s; }
+  .resp-in { overflow: hidden; }
+  .resp p { margin: 0 0 24px; max-width: 620px; font-size: 17px; font-weight: 500; }
+  .open .resp { grid-template-rows: 1fr; visibility: visible; }
+  .open .mas { transform: rotate(45deg); background: var(--negro); color: var(--ambar); }
+  @media (max-width: 760px) { .h2 { font-size: 44px; } .fq { font-size: 18px; } }
+</style>
+
+<script>
+  import { alternar } from '../lib/faq';
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#preguntas .item'));
+  const botones = items.map((it) => it.querySelector<HTMLButtonElement>('.fq')!);
+  let abierta = items.findIndex((it) => it.classList.contains('open'));
+  botones.forEach((b, k) => {
+    b.addEventListener('click', () => {
+      abierta = alternar(abierta, k);
+      items.forEach((it, j) => {
+        it.classList.toggle('open', j === abierta);
+        botones[j].setAttribute('aria-expanded', j === abierta ? 'true' : 'false');
+      });
+    });
+  });
+</script>
