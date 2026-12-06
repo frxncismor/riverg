@@ -24,7 +24,7 @@ Complementan `docs/HANDOFF.md`. Ante conflicto, manda este archivo; después, el
 ```
 src/
 ├─ pages/index.astro        monta las secciones en el orden de HANDOFF §3
-├─ layouts/Base.astro       <html lang="es">, head, SEO, OG, JSON-LD y fuente
+├─ layouts/Base.astro       <html lang="es-MX">, head, SEO, OG, JSON-LD y fuente
 ├─ content/site.ts          TODOS los textos y marcadores (abajo)
 ├─ assets/photos/*.webp
 ├─ styles/tokens.css        §2: colores, radios, contenedor y espaciado
@@ -235,3 +235,11 @@ export const seo = {
   areaServida: ['Monterrey', 'Área metropolitana de Monterrey'],
 };
 ```
+
+
+## Nota de implementación (ronda 5, SEO)
+
+- `<html lang="es-MX">` (antes `es`): el sitio es para México; coincide con `og:locale` y el JSON-LD.
+- `sitemap-index.xml`/`sitemap-0.xml` vía `@astrojs/sitemap` (usa `site`); `robots.txt` lo genera `src/pages/robots.txt.ts`.
+- Iconos (`favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`) generados desde `public/favicon.svg`; `manifest.webmanifest` con `#141210`.
+- JSON-LD en `src/lib/jsonld.ts`: `address`, `inLanguage` y `FAQPage` solo con respuestas sin marcador.
