@@ -5,8 +5,8 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
 import { P, seo, hero, footer } from '../content/site';
+import { esMarcador } from '../lib/marcador';
 
-const esMarcador = (v: string) => v.includes('[') || v === '#';
 const url = P.dominio;
 const ogImagen = `${url}/og.jpg`;
 

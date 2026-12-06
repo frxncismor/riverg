@@ -19,9 +19,37 @@ Documentos de referencia: `docs/decisiones.md` (aprobado, manda), `docs/HANDOFF.
 
 ## Dónde editar los textos
 
-Todo el texto visible y los datos pendientes (`[N]`, `$[PRECIO]`, WhatsApp, redes, reseñas, dominio) están en **`src/content/site.ts`**. Lo que va entre `[corchetes]` es un dato pendiente. Al tener la URL real, cámbiala en `P.dominio` y en `site` de `astro.config.mjs`.
+Los textos visibles están en **`src/content/site.ts`**. Los datos que cambian con el negocio están aparte, en **`src/content/datos.json`**.
 
-Las fotos de `src/assets/photos/` son de prueba y se reemplazan por fotos reales con el mismo nombre.
+## Datos del sitio (`src/content/datos.json`)
+
+| Clave | Qué es | Ejemplo | Dónde se ve |
+|---|---|---|---|
+| `sabadosLibres` | Sábados libres de 2027 | `"12"` | Barra de agenda del menú |
+| `whatsapp` | Número, solo dígitos con lada 52 | `"5218112345678"` | Todos los botones de WhatsApp, pie, JSON-LD |
+| `instagram`, `tiktok` | URL del perfil (`"#"` = pendiente) | `"https://instagram.com/riverg"` | Pie de página, JSON-LD (`sameAs`) |
+| `dominio` | URL pública del sitio | `"https://riverg.mx"` | Canonical, Open Graph, JSON-LD |
+| `precio.casa`, `precio.pista` | Precio de los paquetes | `"$4,500"` | Tarjetas de Paquetes, JSON-LD (`priceRange`) |
+| `precio.horaExtra` | Precio de la hora extra | `"$800"` | Pregunta frecuente de la fiesta que se alarga |
+| `precio.desde.bodas`, `xv`, `cumple`, `posadas`, `empresa` | Precio "Desde" por evento | `"$4,500"` | Sección de eventos |
+| `invitados.casa`, `invitados.pista` | Tope de invitados por paquete | `"80"` | Tarjetas de Paquetes |
+| `anticipacionMeses` | Meses de anticipación ideales | `"3"` | Preguntas frecuentes |
+| `anticipoPct` | Porcentaje de anticipo | `"30%"` | Preguntas frecuentes |
+| `diasLiquidar` | Días antes del evento para liquidar | `"7"` | Preguntas frecuentes |
+| `espacioCabina` | Espacio que necesita la cabina | `"3×2 m"` | Preguntas frecuentes |
+| `resenas[]` | Tres reseñas: `cita`, `nombre`, `evento`, `lugar` | ver archivo | Gafetes de reseñas |
+| `fotos.hero.*` | Foto de cada momento del hero (`horaLoca`, `vals`, `ultimoSet`, `cena`) | `"vals.webp"` | Hero |
+| `fotos.eventos.*` | Foto de cada evento (`bodas`, `xv`, `cumple`, `posadas`, `empresa`) | `"xv.webp"` | Sección de eventos |
+
+**Cambiar un dato:** edita el JSON, guarda y corre `npm run build` (o haz push: Workers Builds redepliega). Todos los valores son texto.
+
+**Cambiar una foto:** copia el archivo (`.webp`, `.jpg`, `.png` o `.avif`) a `src/assets/photos/` y pon su nombre en `fotos.*` del JSON. Las fotos siguen optimizándose con `astro:assets`. Si el nombre no existe, el build falla con un mensaje claro.
+
+**Pendientes:** un valor con `[corchetes]` (o `"#"` en redes) cuenta como pendiente y no sale en el JSON-LD. Si falta un campo o tiene otro tipo, `npx astro check` falla.
+
+Al tener la URL real, cámbiala en `dominio` y en `site` de `astro.config.mjs`.
+
+Las fotos de `src/assets/photos/` son de prueba y se reemplazan por fotos reales.
 
 ## Despliegue en Cloudflare Workers (Static Assets)
 

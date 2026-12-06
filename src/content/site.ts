@@ -1,26 +1,59 @@
-// Todo el texto visible del sitio. Lo que va entre [corchetes] es un dato pendiente (HANDOFF §10).
-import pistaRoja from '../assets/photos/pista-roja.webp';
-import vals from '../assets/photos/vals.webp';
-import pistaAzul from '../assets/photos/pista-azul.webp';
-import quinta from '../assets/photos/quinta.webp';
-import xv from '../assets/photos/xv.webp';
-import cabina from '../assets/photos/cabina.webp';
+// Todo el texto visible del sitio. Los datos que cambian (contacto, precios, reseñas, fotos) viven en datos.json.
+// Lo que va entre [corchetes] es un dato pendiente (HANDOFF §10).
+import datosJson from './datos.json';
+import { resolverFoto, type MapaFotos } from '../lib/fotos';
+
+/** Forma de datos.json: si falta un campo o cambia de tipo, `astro check` falla. */
+export interface Datos {
+  sabadosLibres: string;
+  whatsapp: string;                  // solo dígitos, con lada 52
+  instagram: string;
+  tiktok: string;
+  dominio: string;                   // canonical, OG y JSON-LD
+  precio: {
+    casa: string; pista: string; horaExtra: string;
+    desde: { bodas: string; xv: string; cumple: string; posadas: string; empresa: string };
+  };
+  invitados: { casa: string; pista: string };
+  anticipacionMeses: string;
+  anticipoPct: string;
+  diasLiquidar: string;
+  espacioCabina: string;
+  resenas: { cita: string; nombre: string; evento: string; lugar: string }[];
+  fotos: {
+    hero: { horaLoca: string; vals: string; ultimoSet: string; cena: string };
+    eventos: { bodas: string; xv: string; cumple: string; posadas: string; empresa: string };
+  };
+}
+
+const datos: Datos = datosJson;
+
+const modulosFotos = import.meta.glob('../assets/photos/*.{webp,jpg,jpeg,png,avif}', { eager: true }) as MapaFotos<ImageMetadata>;
+const foto = (nombre: string) => resolverFoto(nombre, modulosFotos);
 
 export const P = {
-  sabadosLibres: '[N]',
-  whatsapp: '52[NUMERO]',            // solo dígitos, con lada 52
-  instagram: '#',
-  tiktok: '#',
-  dominio: 'https://riverg.c19de1c.workers.dev',  // canonical, OG y JSON-LD
-  precio: {
-    casa: '$[PRECIO]', pista: '$[PRECIO]', horaExtra: '$[PRECIO]',
-    desde: { bodas: '$[PRECIO]', xv: '$[PRECIO]', cumple: '$[PRECIO]', posadas: '$[PRECIO]', empresa: '$[PRECIO]' },
+  sabadosLibres: datos.sabadosLibres,
+  whatsapp: datos.whatsapp,
+  instagram: datos.instagram,
+  tiktok: datos.tiktok,
+  dominio: datos.dominio,
+  precio: datos.precio,
+  invitados: datos.invitados,
+  anticipacionMeses: datos.anticipacionMeses,
+  anticipoPct: datos.anticipoPct,
+  diasLiquidar: datos.diasLiquidar,
+  espacioCabina: datos.espacioCabina,
+};
+
+const F = {
+  hero: {
+    horaLoca: foto(datos.fotos.hero.horaLoca), vals: foto(datos.fotos.hero.vals),
+    ultimoSet: foto(datos.fotos.hero.ultimoSet), cena: foto(datos.fotos.hero.cena),
   },
-  invitados: { casa: '[80]', pista: '[150]' },
-  anticipacionMeses: '[3]',
-  anticipoPct: '[X]%',
-  diasLiquidar: '[X]',
-  espacioCabina: '[3×2 m]',
+  eventos: {
+    bodas: foto(datos.fotos.eventos.bodas), xv: foto(datos.fotos.eventos.xv), cumple: foto(datos.fotos.eventos.cumple),
+    posadas: foto(datos.fotos.eventos.posadas), empresa: foto(datos.fotos.eventos.empresa),
+  },
 };
 
 export const nav = {
@@ -49,10 +82,10 @@ export const hero = {
   pausar: 'Pausar animación', reanudar: 'Reanudar animación',
   intervaloMs: 3800,
   momentos: [ // colores = tokens §2, no cambiar
-    { nombre: 'Hora loca',  bg: 'var(--naranja)', word: 'var(--hueso)',         ink: 'var(--negro)', foto: pistaRoja, alt: 'Pista con las manos arriba bajo luces rojas' },
-    { nombre: 'Vals',       bg: 'var(--ambar)',   word: 'var(--rojo-profundo)', ink: 'var(--negro)', foto: vals,      alt: 'Humo bajo y luz blanca para el vals' },
-    { nombre: 'Último set', bg: 'var(--azul)',    word: 'var(--ambar)',         ink: 'var(--hueso)', foto: pistaAzul, alt: 'Pista con luces azules' },
-    { nombre: 'Cena',       bg: 'var(--negro)',   word: 'var(--naranja)',       ink: 'var(--hueso)', foto: quinta,    alt: 'Quinta de noche con focos colgantes' },
+    { nombre: 'Hora loca',  bg: 'var(--naranja)', word: 'var(--hueso)',         ink: 'var(--negro)', foto: F.hero.horaLoca, alt: 'Pista con las manos arriba bajo luces rojas' },
+    { nombre: 'Vals',       bg: 'var(--ambar)',   word: 'var(--rojo-profundo)', ink: 'var(--negro)', foto: F.hero.vals, alt: 'Humo bajo y luz blanca para el vals' },
+    { nombre: 'Último set', bg: 'var(--azul)',    word: 'var(--ambar)',         ink: 'var(--hueso)', foto: F.hero.ultimoSet, alt: 'Pista con luces azules' },
+    { nombre: 'Cena',       bg: 'var(--negro)',   word: 'var(--naranja)',       ink: 'var(--hueso)', foto: F.hero.cena, alt: 'Quinta de noche con focos colgantes' },
   ],
 };
 
@@ -66,11 +99,11 @@ export const eventos = {
   titulo: '¿Qué se festeja?',
   desdePrefijo: 'Desde ',
   lista: [ // alt = `${nombre}: ${texto}` (como en el prototipo)
-    { nombre: 'Bodas',      foto: vals,      desde: P.precio.desde.bodas,   texto: 'Cena tranquila, fiesta con todo. Coordino entradas, brindis y vals con tu planner.' },
-    { nombre: 'XV años',    foto: xv,        desde: P.precio.desde.xv,      texto: 'Lo que ella quiere escuchar y lo que baila la familia, con cada momento bien marcado.' },
-    { nombre: 'Cumpleaños', foto: pistaRoja, desde: P.precio.desde.cumple,  texto: 'De la carne asada al antro: empieza tranqui y sube cuando la gente lo pide.' },
-    { nombre: 'Posadas',    foto: quinta,    desde: P.precio.desde.posadas, texto: 'Música para convivir y una pista que se arma sola después de la cena.' },
-    { nombre: 'Empresa',    foto: cabina,    desde: P.precio.desde.empresa, texto: 'Cenas de equipo y lanzamientos: ambiente a volumen de plática y cierre con fiesta.' },
+    { nombre: 'Bodas',      foto: F.eventos.bodas, desde: P.precio.desde.bodas,   texto: 'Cena tranquila, fiesta con todo. Coordino entradas, brindis y vals con tu planner.' },
+    { nombre: 'XV años',    foto: F.eventos.xv, desde: P.precio.desde.xv,      texto: 'Lo que ella quiere escuchar y lo que baila la familia, con cada momento bien marcado.' },
+    { nombre: 'Cumpleaños', foto: F.eventos.cumple, desde: P.precio.desde.cumple,  texto: 'De la carne asada al antro: empieza tranqui y sube cuando la gente lo pide.' },
+    { nombre: 'Posadas',    foto: F.eventos.posadas, desde: P.precio.desde.posadas, texto: 'Música para convivir y una pista que se arma sola después de la cena.' },
+    { nombre: 'Empresa',    foto: F.eventos.empresa, desde: P.precio.desde.empresa, texto: 'Cenas de equipo y lanzamientos: ambiente a volumen de plática y cierre con fiesta.' },
   ],
 };
 
@@ -104,10 +137,10 @@ export const resenas = {
   titulo: 'Lo que dicen en la pista.',
   nota: 'Reseñas de ejemplo. Se reemplazan por reseñas reales.',
   gafete: { marca: 'River G.', acceso: 'Acceso total' },
-  lista: [ // who = `${nombre} · ${evento}, ${lugar}`
-    { cita: '[Lo que pasó en la pista y por qué lo recomiendan.]', nombre: '[Nombre]', evento: 'Boda',    lugar: '[Salón]',   giro: '-5deg', dur: '5s',   cordon: '60px' },
-    { cita: '[Testimonio corto de unos XV.]',                       nombre: '[Nombre]', evento: 'XV años', lugar: '[Salón]',   giro: '4deg',  dur: '6s',   cordon: '110px' },
-    { cita: '[Testimonio de una fiesta privada o posada.]',         nombre: '[Nombre]', evento: 'Posada',  lugar: '[Empresa]', giro: '-3deg', dur: '5.5s', cordon: '40px' },
+  lista: [ // who = `${nombre} · ${evento}, ${lugar}`; texto y nombres en datos.json, diseño aquí
+    { ...datos.resenas[0], giro: '-5deg', dur: '5s',   cordon: '60px' },
+    { ...datos.resenas[1], giro: '4deg',  dur: '6s',   cordon: '110px' },
+    { ...datos.resenas[2], giro: '-3deg', dur: '5.5s', cordon: '40px' },
   ],
 };
 

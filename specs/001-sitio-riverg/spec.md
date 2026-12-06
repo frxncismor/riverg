@@ -43,3 +43,7 @@ Datos pendientes (HANDOFF §10: precios, número de WhatsApp, redes, reseñas re
 ## Criterios de aceptación
 
 HANDOFF §11, más: `npm run build` y `npm test` en verde.
+
+## Decisión: datos pendientes en un JSON (2026-12-05, Paco)
+
+Los datos por definir (HANDOFF §10: WhatsApp, redes, precios, invitados por paquete, sábados libres, anticipación, anticipo, días para liquidar, espacio de cabina, reseñas y fotos) salen de `src/content/datos.json`; el sitio los toma de ahí. Un valor con `[...]` es pendiente y no entra al JSON-LD.
