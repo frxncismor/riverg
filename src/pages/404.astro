@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { noEncontrado } from '../content/site';
+---
+<Base titulo={noEncontrado.title} descripcion={noEncontrado.descripcion} noindex home={false}>
+  <main class="nf">
+    <div class="wrap nf-in">
+      <p class="ey nf-ey">{noEncontrado.eyebrow}</p>
+      <h1 class="d nf-h1">{noEncontrado.titulo}</h1>
+      <a href="/" class="cta nf-btn">{noEncontrado.enlace}</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .nf { min-height: 100vh; min-height: 100svh; background: var(--negro); color: var(--hueso); display: flex; align-items: center; }
+  .nf-in { padding-top: 80px; padding-bottom: 80px; }
+  .nf-ey { margin: 0 0 20px; color: var(--ambar); }
+  .nf-h1 { margin: 0 0 40px; font-size: 72px; }
+  .nf-btn { display: inline-flex; align-items: center; background: var(--hueso); color: var(--negro); padding: 14px 22px; border-radius: 999px; font-weight: 700; min-height: 48px; box-sizing: border-box; }
+  @media (max-width: 760px) { .nf-h1 { font-size: 44px; } }
+</style>

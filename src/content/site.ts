@@ -195,3 +195,11 @@ export const seo = {
   ogAlt: 'River G., DJ de eventos en Monterrey',
   areaServida: ['Monterrey', 'Área metropolitana de Monterrey'],
 };
+
+export const noEncontrado = {
+  title: 'Página no encontrada — River G.',
+  descripcion: 'Esta página no existe.',
+  eyebrow: 'Error 404',
+  titulo: 'Esta página no existe',
+  enlace: 'Volver al inicio',
+};
