@@ -22,7 +22,7 @@ const datos = JSON.stringify({
     {T.map((m, k) => (
       <Image class="fade foto" src={m.foto} alt={m.alt} width={ANCHO} height={ALTO}
         widths={HERO_WIDTHS} sizes={HERO_SIZES}
-        loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : undefined}
+        loading={k === 0 ? 'eager' : 'lazy'} fetchpriority={k === 0 ? 'high' : 'low'} hidden={k > 0}
         decoding={k === 0 ? 'sync' : 'async'}
         aria-hidden={k === 0 ? 'false' : 'true'} style={`opacity:${k === 0 ? 1 : 0}`} />
     ))}
@@ -59,7 +59,7 @@ const datos = JSON.stringify({
   .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); padding: 14px 22px; border-radius: 999px; font-weight: 700; min-height: 48px; box-sizing: border-box; }
   .ctl { text-align: right; }
   .momento { margin: 0 0 10px; }
-  .chips { display: flex; gap: 8px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip { flex: none; width: 44px; min-width: 44px; height: 44px; border-radius: 10px; cursor: pointer; border-style: solid; border-color: var(--ink); }
   .pausa { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--ink); border: 1px solid var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
 
@@ -93,6 +93,7 @@ const datos = JSON.stringify({
       sec.style.setProperty('--word', m.word);
       sec.style.setProperty('--ink', m.ink);
       fotos.forEach((f, n) => {
+        if (n === k) f.hidden = false;
         f.style.opacity = n === k ? '1' : '0';
         f.setAttribute('aria-hidden', n === k ? 'false' : 'true');
       });
@@ -117,6 +118,8 @@ const datos = JSON.stringify({
 
     chips.forEach((c) => c.addEventListener('click', () => mostrar(Number(c.dataset.i))));
     botonPausa.addEventListener('click', () => poner(!pausado));
+    // Las fotos 2-4 no compiten con la LCP: se revelan tras load + 1 s (o al cambiar a ellas).
+    window.addEventListener('load', () => setTimeout(() => fotos.forEach((f) => (f.hidden = false)), 1000));
     poner(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
   }
 </script>
