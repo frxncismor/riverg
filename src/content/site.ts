@@ -150,6 +150,7 @@ export const footer = {
     { label: 'TikTok', href: P.tiktok },
     { label: 'WhatsApp', href: `https://wa.me/${P.whatsapp}` },
   ],
+  credito: { texto: 'Hecho por @frxncismor', href: 'https://frxncismor.dev' },
 };
 
 export const mobileCta = {
