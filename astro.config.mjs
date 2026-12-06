@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://riverg.c19de1c.workers.dev',
   output: 'static',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (pagina) => !pagina.endsWith('/404') && !pagina.endsWith('/404/') })],
   build: { inlineStylesheets: 'always' },
   vite: { build: { assetsInlineLimit: 8192 } },
 });
