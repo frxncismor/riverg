@@ -22,8 +22,8 @@ const a = lista[0];
       <div class="evpic">
         {lista.map((e, k) => (
           <Image class="fade kb loop" src={e.foto} alt={`${e.nombre}: ${e.texto}`} loading="lazy"
-            widths={[480, 640, 800, 1200]} sizes="(max-width:760px) calc(100vw - 40px), (max-width:1100px) 50vw, 600px" quality={70}
-            aria-hidden={k === 0 ? 'false' : 'true'} data-i={k} style={`opacity:${k === 0 ? 1 : 0}`} />
+            widths={[480, 640, 800, 1200]} sizes="(max-width:760px) calc(100vw - 40px), (max-width:1003px) calc(100vw - 80px), (max-width:1100px) 50vw, 600px" quality={70}
+            aria-hidden={k === 0 ? 'false' : 'true'} data-i={k} hidden={k !== 0} style={`opacity:${k === 0 ? 1 : 0}`} />
         ))}
       </div>
       <div class="ev-info">
@@ -69,6 +69,7 @@ const a = lista[0];
     const btns = root.querySelectorAll<HTMLButtonElement>('.opt');
     const imgs = root.querySelectorAll<HTMLImageElement>('.evpic img');
     const set = (k: number) => {
+      imgs[k].hidden = false;
       btns.forEach((b, j) => {
         b.setAttribute('aria-pressed', j === k ? 'true' : 'false');
         b.querySelector('.arrow')!.textContent = j === k ? '→ ' : '';
@@ -85,5 +86,9 @@ const a = lista[0];
       b.addEventListener('click', () => set(k));
       b.addEventListener('mouseenter', () => set(k));
     });
+    // Las fotos ocultas se revelan (y empiezan a bajar, lazy) cuando la sección está a 600 px.
+    new IntersectionObserver((es, o) => {
+      if (es.some((x) => x.isIntersecting)) { imgs.forEach((im) => (im.hidden = false)); o.disconnect(); }
+    }, { rootMargin: '600px 0px' }).observe(root);
   }
 </script>
