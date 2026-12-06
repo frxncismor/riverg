@@ -10,14 +10,16 @@ Complementan `docs/HANDOFF.md`. Ante conflicto, manda este archivo; después, el
 - Astro con salida 100 % estática (`output: 'static'`), sin adapter. CSS propio, sin Tailwind ni librerías
   de animación. JS vanilla mínimo con `<script>` de Astro: hero, selector de eventos, acordeón, menú móvil
   y formulario.
-- Fuente: `@fontsource-variable/archivo`, importando `wdth.css` y `wdth-italic.css` (wdth 62–125 + wght 400–900,
-  itálica para los `<em>` de los h2). `font-display: swap`.
+- Fuente: Archivo variable, self-hosted; originalmente `@fontsource-variable/archivo` importando `wdth.css` y
+  `wdth-italic.css` (wdth 62–125 + wght 400–900, itálica para los `<em>` de los h2). `font-display: swap`.
+  **Cambio aprobado por Paco 2026-12-06: woff2 propios recortados (F-2)** en `src/assets/fonts/` con
+  `src/styles/fonts.css` (normal wght 400–900 / wdth 100–125; cursiva solo 800 / 112), precarga de la normal.
 - Fotos: `assets/mock/*.webp` se mueven a `src/assets/photos/` y se sirven con `astro:assets` (AVIF/WebP).
 - **Despliegue: Cloudflare Workers con Static Assets** (no Pages). `wrangler.jsonc` sin `main`, con
   `assets.directory: "./dist"`, `not_found_handling` según convenga. Build: `npm run build`, salida `dist/`.
   Conexión con GitHub por Workers Builds: producción en `main` y previews en PRs.
-- Dominio provisional: el `*.workers.dev` que asigne Cloudflare. Va en `P.dominio` y en `site` de
-  `astro.config.mjs`.
+- Dominio provisional: el `*.workers.dev` que asigne Cloudflare. Única fuente: `site` de
+  `astro.config.mjs` (Base.astro y robots.txt lo leen de `Astro.site`; ya no hay `P.dominio`).
 
 ## Estructura
 
@@ -82,7 +84,6 @@ export const P = {
   whatsapp: '52[NUMERO]',            // solo dígitos, con lada 52
   instagram: '#',
   tiktok: '#',
-  dominio: 'https://[DOMINIO]',      // canonical, OG y JSON-LD (workers.dev mientras tanto)
   precio: {
     casa: '$[PRECIO]', pista: '$[PRECIO]', horaExtra: '$[PRECIO]',
     desde: { bodas: '$[PRECIO]', xv: '$[PRECIO]', cumple: '$[PRECIO]', posadas: '$[PRECIO]', empresa: '$[PRECIO]' },

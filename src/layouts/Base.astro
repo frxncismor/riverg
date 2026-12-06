@@ -1,13 +1,13 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/archivo/wdth-italic.css';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/motion.css';
 import { P, seo, hero, footer, faq } from '../content/site';
 import { construirJsonLd } from '../lib/jsonld';
 
-const url = P.dominio;
+// Única fuente del dominio: `site` de astro.config.mjs.
+const url = Astro.site!.origin;
 const ogImagen = `${url}/og.jpg`;
 
 const jsonLd = construirJsonLd({

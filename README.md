@@ -28,7 +28,6 @@ Los textos visibles están en **`src/content/site.ts`**. Los datos que cambian c
 | `sabadosLibres` | Sábados libres de 2027 | `"12"` | Barra de agenda del menú |
 | `whatsapp` | Número, solo dígitos con lada 52 | `"5218112345678"` | Todos los botones de WhatsApp, pie, JSON-LD |
 | `instagram`, `tiktok` | URL del perfil (`"#"` = pendiente) | `"https://instagram.com/riverg"` | Pie de página, JSON-LD (`sameAs`) |
-| `dominio` | URL pública del sitio | `"https://riverg.mx"` | Canonical, Open Graph, JSON-LD |
 | `precio.casa`, `precio.pista` | Precio de los paquetes | `"$4,500"` | Tarjetas de Paquetes, JSON-LD (`priceRange`) |
 | `precio.horaExtra` | Precio de la hora extra | `"$800"` | Pregunta frecuente de la fiesta que se alarga |
 | `precio.desde.bodas`, `xv`, `cumple`, `posadas`, `empresa` | Precio "Desde" por evento | `"$4,500"` | Sección de eventos |
@@ -47,9 +46,21 @@ Los textos visibles están en **`src/content/site.ts`**. Los datos que cambian c
 
 **Pendientes:** un valor con `[corchetes]` (o `"#"` en redes) cuenta como pendiente y no sale en el JSON-LD. Si falta un campo o tiene otro tipo, `npx astro check` falla.
 
-Al tener la URL real, cámbiala en `dominio` y en `site` de `astro.config.mjs`.
+El dominio no está en el JSON: sale de `site` en `astro.config.mjs` (ver abajo).
 
 Las fotos de `src/assets/photos/` son de prueba y se reemplazan por fotos reales.
+
+## Dominio final e indexación
+
+Mientras el sitio viva en `*.workers.dev`, `public/_headers` manda `X-Robots-Tag: noindex, nofollow` en todas las rutas (regla `/*`), para que no se indexe una URL provisional. `robots.txt` y el sitemap siguen publicados.
+
+El dominio sale de una sola fuente: `site` en `astro.config.mjs` (canonical, `og:url`, `og:image`, JSON-LD, sitemap y robots).
+
+**Al conectar el dominio final:**
+1. En `astro.config.mjs`, fija `site` con la URL real (p. ej. `https://riverg.mx`).
+2. Borra la regla `/*` con `X-Robots-Tag` de `public/_headers` (deja las reglas de caché).
+3. Redeploya (`npm run deploy` o push a `main`).
+4. Envía `<dominio>/sitemap-index.xml` en Google Search Console.
 
 ## Despliegue en Cloudflare Workers (Static Assets)
 

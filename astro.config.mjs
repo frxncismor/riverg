@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// `site` debe coincidir con P.dominio en src/content/site.ts.
+// `site` es la única fuente del dominio (canonical, og:url, og:image, JSON-LD, sitemap, robots).
+// Al conectar el dominio final, cámbialo aquí (ver README, "Dominio final e indexación").
 export default defineConfig({
   site: 'https://riverg.c19de1c.workers.dev',
   output: 'static',
