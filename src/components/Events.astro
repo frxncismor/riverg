@@ -68,15 +68,22 @@ const a = lista[0];
     const data = JSON.parse(document.getElementById('ev-data')!.textContent || '[]');
     const btns = root.querySelectorAll<HTMLButtonElement>('.opt');
     const imgs = root.querySelectorAll<HTMLImageElement>('.evpic img');
+    let ficha = 0;
     const set = (k: number) => {
+      const yo = ++ficha;
+      const aplicarFoto = () => {
+        if (ficha !== yo) return;
+        imgs.forEach((im, j) => {
+          im.style.opacity = j === k ? '1' : '0';
+          im.setAttribute('aria-hidden', j === k ? 'false' : 'true');
+        });
+      };
       imgs[k].hidden = false;
+      if (imgs[k].complete) aplicarFoto();
+      else imgs[k].decode().catch(() => {}).then(aplicarFoto);
       btns.forEach((b, j) => {
         b.setAttribute('aria-pressed', j === k ? 'true' : 'false');
         b.querySelector('.arrow')!.textContent = j === k ? '→ ' : '';
-      });
-      imgs.forEach((im, j) => {
-        im.style.opacity = j === k ? '1' : '0';
-        im.setAttribute('aria-hidden', j === k ? 'false' : 'true');
       });
       root.querySelector('#ev-nombre')!.textContent = data[k].n;
       root.querySelector('#ev-texto')!.textContent = data[k].t;

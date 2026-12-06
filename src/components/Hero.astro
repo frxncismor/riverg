@@ -59,10 +59,13 @@ const datos = JSON.stringify({
   .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: var(--bg); padding: 14px 22px; border-radius: 999px; font-weight: 700; min-height: 48px; box-sizing: border-box; }
   .ctl { text-align: right; }
   .momento { margin: 0 0 10px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips { display: flex; gap: 8px; }
   .chip { flex: none; width: 44px; min-width: 44px; height: 44px; border-radius: 10px; cursor: pointer; border-style: solid; border-color: var(--ink); }
   .pausa { flex: none; height: 44px; padding: 0 16px; border-radius: 10px; cursor: pointer; background: transparent; color: var(--ink); border: 1px solid var(--ink); font: inherit; font-size: 13px; font-weight: 700; }
 
+  @media (max-width: 389px) {
+    .chips { flex-wrap: wrap; }
+  }
   @media (max-width: 760px) {
     .hero { padding: 14px 14px 28px; min-height: 0; }
     .hero-h1 { font-size: 12.5vw; margin-top: 36px; }
@@ -86,17 +89,28 @@ const datos = JSON.stringify({
     let pausado = false;
     let timer: number | undefined;
 
+    let ficha = 0;
+    const cambiarFoto = (k: number) => {
+      const f = fotos[k] as HTMLImageElement;
+      const aplicar = () => {
+        if (ficha !== yo) return;
+        fotos.forEach((g, n) => {
+          g.style.opacity = n === k ? '1' : '0';
+          g.setAttribute('aria-hidden', n === k ? 'false' : 'true');
+        });
+      };
+      const yo = ++ficha;
+      f.hidden = false;
+      if (f.complete) aplicar();
+      else f.decode().catch(() => {}).then(aplicar);
+    };
     const mostrar = (k: number) => {
       i = k;
       const m = d.momentos[k];
       sec.style.setProperty('--bg', m.bg);
       sec.style.setProperty('--word', m.word);
       sec.style.setProperty('--ink', m.ink);
-      fotos.forEach((f, n) => {
-        if (n === k) f.hidden = false;
-        f.style.opacity = n === k ? '1' : '0';
-        f.setAttribute('aria-hidden', n === k ? 'false' : 'true');
-      });
+      cambiarFoto(k);
       chips.forEach((c, n) => {
         c.setAttribute('aria-pressed', n === k ? 'true' : 'false');
         c.style.borderWidth = n === k ? '3px' : '1px';
@@ -118,8 +132,10 @@ const datos = JSON.stringify({
 
     chips.forEach((c) => c.addEventListener('click', () => mostrar(Number(c.dataset.i))));
     botonPausa.addEventListener('click', () => poner(!pausado));
-    // Las fotos 2-4 no compiten con la LCP: se revelan tras load + 1 s (o al cambiar a ellas).
-    window.addEventListener('load', () => setTimeout(() => fotos.forEach((f) => (f.hidden = false)), 1000));
+    // Las fotos 2-4 no compiten con la LCP: se revelan tras load (o al cambiar a ellas).
+    const revelar = () => fotos.forEach((f) => (f.hidden = false));
+    if (document.readyState === 'complete') revelar();
+    else window.addEventListener('load', revelar, { once: true });
     poner(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
   }
 </script>
