@@ -22,7 +22,7 @@ const a = lista[0];
       <div class="evpic">
         {lista.map((e, k) => (
           <Image class="fade kb loop" src={e.foto} alt={`${e.nombre}: ${e.texto}`} loading="lazy"
-            widths={[480, 800, 1200]} sizes="(max-width:760px) 100vw, 600px"
+            widths={[480, 640, 800, 1200]} sizes="(max-width:760px) calc(100vw - 40px), (max-width:1100px) 50vw, 600px" quality={70}
             aria-hidden={k === 0 ? 'false' : 'true'} data-i={k} style={`opacity:${k === 0 ? 1 : 0}`} />
         ))}
       </div>

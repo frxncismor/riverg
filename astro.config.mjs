@@ -4,4 +4,5 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://riverg.c19de1c.workers.dev',
   output: 'static',
+  build: { inlineStylesheets: 'always' },
 });

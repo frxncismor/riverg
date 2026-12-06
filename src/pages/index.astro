@@ -10,12 +10,14 @@ import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
 import DateForm from '../components/DateForm.astro';
 import MobileCta from '../components/MobileCta.astro';
-import { heroFotoPrincipal } from '../lib/heroFoto';
+import { heroFotoPrincipal, HERO_SIZES } from '../lib/heroFoto';
+import fuenteLatina from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 const foto = await heroFotoPrincipal();
 ---
 <Base>
-  <link slot="head" rel="preload" as="image" href={foto.src} fetchpriority="high" />
+  <link slot="head" rel="preload" as="font" type="font/woff2" href={fuenteLatina} crossorigin />
+  <link slot="head" rel="preload" as="image" href={foto.src} imagesrcset={foto.srcSet.attribute} imagesizes={HERO_SIZES} fetchpriority="high" />
   <Hero />
   <GenreTicker />
   <LogoBuild />
