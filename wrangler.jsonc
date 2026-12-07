@@ -6,5 +6,7 @@
     "directory": "./dist",
     // Sitio de una sola página: un 404 real (dist/404.html si existe) en vez de servir index.html como una SPA.
     "not_found_handling": "404-page"
-  }
+  },
+  // Lo exige `npx wrangler preview` (Workers Previews): sin este bloque el build de preview falla.
+  "previews": {}
 }
