@@ -98,6 +98,8 @@ Si la lista de ramas sale vacía ("No labels found"), da acceso a `riverg` a la 
 | API token | Creado por Workers Builds |
 | Variables y secretos | Ninguno |
 
+`wrangler.jsonc` lleva el bloque `"previews": {}` porque `npx wrangler preview` lo requiere.
+
 **Qué pasa al hacer push**
 
 - Push a `main` → producción en https://riverg.c19de1c.workers.dev.
