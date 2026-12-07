@@ -70,10 +70,37 @@ Deploy manual: `npm run deploy` (hace el build y `wrangler deploy`).
 
 ### Conectar Workers Builds a GitHub (lo hace Paco en el dashboard)
 
-1. Cloudflare dashboard → **Workers & Pages** → **riverg** → **Settings** → **Builds** → **Connect** repositorio `frxncismor/riverg`.
-2. Build command: `npm run build`.
-3. Deploy command: `npx wrangler deploy`.
-4. Rama de producción: `main`.
-5. Previews de ramas y PRs: comando de versión no productiva `npx wrangler versions upload`.
+Acceso: Cloudflare dashboard → **Workers & Pages** → **riverg** → **Settings** → **Builds** → **Connect**, repositorio `frxncismor/riverg`.
 
-> Los nombres exactos de los menús pueden variar; si no coinciden, revisa la documentación de Workers Builds. El primer deploy debe existir (o crearse desde el dashboard) para poder abrir **riverg → Settings**.
+> El primer deploy debe existir (o crearse desde el dashboard) para poder abrir **riverg → Settings**.
+
+**Pestaña Production**
+
+| Campo | Valor |
+| --- | --- |
+| Repositorio | `frxncismor/riverg` |
+| Production branch | `main` (se elige de la lista) |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+| Disable builds | Apagado |
+
+Si la lista de ramas sale vacía ("No labels found"), da acceso a `riverg` a la GitHub App **Cloudflare Workers and Pages**: GitHub → **Settings** → **Applications** → **Installed GitHub Apps** → **Configure** → **Repository access**.
+
+**Pestaña Previews Base**
+
+| Campo | Valor |
+| --- | --- |
+| Builds for Preview branches | Activado |
+| Build command | `npm run build` |
+| Preview command | `npx wrangler preview` (Workers Previews, open beta; sustituye a `npx wrangler versions upload`) |
+| Root directory | `/` |
+| API token | Creado por Workers Builds |
+| Variables y secretos | Ninguno |
+
+`wrangler.jsonc` lleva el bloque `"previews": {}` porque `npx wrangler preview` lo requiere.
+
+**Qué pasa al hacer push**
+
+- Push a `main` → producción en https://riverg.c19de1c.workers.dev.
+- Push a otra rama o PR → preview con URL propia.
